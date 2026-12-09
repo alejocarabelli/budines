@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Miguitas · Precios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
+<style>
+:root {
+  --crema: #faf4eb;
+  --crema-mid: rgba(250, 244, 235, 0.86);
+  --display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.story {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  color: var(--crema);
+  background: #241811;
+}
+.foto {
+  position: absolute;
+  inset: -16px;
+  background: url(../fotos/dos-budines-precios.jpg) 50% 50% / cover no-repeat;
+  filter: blur(4px) brightness(0.64) contrast(1.03) saturate(1.03);
+  transform: scale(1.02);
+}
+.velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 15, 10, 0.28) 0%,
+    rgba(24, 15, 10, 0.24) 35%,
+    rgba(24, 15, 10, 0.34) 55%,
+    rgba(24, 15, 10, 0.24) 80%,
+    rgba(24, 15, 10, 0.42) 100%
+  );
+}
+.top, .center, .bot {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  z-index: 2;
+  text-align: center;
+}
+.top {
+  top: 208px;
+}
+.marca {
+  font-family: var(--display);
+  font-size: 2.125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: var(--crema);
+  opacity: 0.94;
+}
+.encargo {
+  margin-top: 14px;
+  font-size: 1.5625rem;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.25;
+  color: var(--crema-mid);
+}
+.center {
+  top: 41.5%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 58px;
+  text-shadow: 0 4px 28px rgba(18, 10, 6, 0.48);
+}
+.item-label {
+  font-size: 2.125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--crema-mid);
+}
+.price {
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 8.25rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.96;
+  font-variant-numeric: tabular-nums;
+  color: var(--crema);
+}
+.price .cur {
+  font-size: 0.56em;
+  font-weight: 400;
+  vertical-align: 0.22em;
+  margin-right: 0.1em;
+  opacity: 0.86;
+}
+.price.promo {
+  font-size: 9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.bot {
+  bottom: 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 2px 18px rgba(18, 10, 6, 0.38);
+}
+.cta {
+  font-size: 1.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  color: var(--crema-mid);
+}
+.cta b {
+  font-weight: 500;
+  color: var(--crema);
+}
+.wa {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--sans);
+  font-size: 2.875rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--crema);
+}
+.wa svg {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  color: var(--crema);
+  opacity: 0.92;
+}
+</style>
+</head>
+<body>
+<div class="story">
+  <div class="foto"></div>
+  <div class="velo"></div>
+  <header class="top">
+    <div class="marca">miguitas</div>
+    <p class="encargo">Por encargo</p>
+  </header>
+  <main class="center">
+    <div class="item">
+      <p class="item-label">1 budín</p>
+      <p class="price"><span class="cur">$</span>6.000</p>
+    </div>
+    <div class="item">
+      <p class="item-label">2 budines</p>
+      <p class="price promo"><span class="cur">$</span>10.000</p>
+    </div>
+  </main>
+  <footer class="bot">
+    <p class="cta"><b>Pedilo por MD</b> o por WhatsApp</p>
+    <p class="wa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/>
+        <path d="M9 8.2c.3-.5.9-.6 1.2-.2l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.6 2.3 2.9 2.9l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.4.2.3.9-.2 1.2-.7.5-1.6.6-2.4.3A8.4 8.4 0 0 1 8.7 10.6c-.3-.8-.2-1.7.3-2.4z" fill="currentColor" stroke="none"/>
+      </svg>
+      2634 36-9364
+    </p>
+  </footer>
+</div>
+</body>
+</html>
