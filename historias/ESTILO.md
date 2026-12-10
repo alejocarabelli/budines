@@ -11,6 +11,8 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
   - Ejemplos que funcionan:
     - `riquísimooos.` / `perdón pero mirá ese glaseado`
     - `ahora con chips.` / `el de chocolate, todavía más rico`
+    - `no dura nada.` / `ralladura fresca y glaseado de naranja`
+    - `lleno de chips.` / `vainilla casera, ideal para el mate`
     - `Budines caseros` / `de 500 g`
     - `Pedilo por MD o por WhatsApp`
 - **Qué evitar:**
@@ -44,7 +46,7 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
   - **No** usar tarjetas redondeadas tipo app/glassmorphism ni badges promocionales llamativos.
   - **No** aplicar filtros CSS de brillo/saturación ni velos blancos que laven la fotografía.
   - En historias de **precios**: texto centrado, grande y de trazo limpio (`DM Sans` 400–500, tracking abierto `-0.01em`), directo sobre la foto con desenfoque muy suave (`blur(4px)`) y exposición bajada (`brightness(0.64)`).
-  - En historias **individuales / divertidas** (tipo `riquisimoosss.html` y `chocolate-chips.html`): texto centrado, titular en minúscula con punto, bajada corta y una flechita fina curva (`stroke-width: 1.9`, opacidad `0.65`) apuntando al detalle real (glaseado o chips).
+  - En historias **individuales / divertidas** (tipo `riquisimoosss.html`, `chocolate-chips.html`, `naranja.html` y `chips.html`): texto centrado, titular en minúscula con punto, bajada corta y una flechita fina curva (`stroke-width: 1.9`, opacidad `0.65`) apuntando al detalle real (glaseado, ralladura o chips).
 
 ---
 
@@ -54,7 +56,7 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
 - **Superficie y encuadre:** piedra mate cálida tipo travertino arena, sin mantel arrugado ni props agregados (sin rodajas de fruta, platos, cubiertos, migas artificiales ni tazas).
 - **Iluminación natural:**
   - Luz suave y difusa de ventana; evitar haces diagonales exagerados de estudio o reflejos brillosos/aceitosos en los chips.
-  - Mantener sombras abiertas y suaves (evitar negros empastados en grietas de chocolate; levantar suavemente negros/sombras y evitar `UnsharpMask` sobre masas oscuras para que no quede aspecto HDR/AI).
+  - Mantener sombras abiertas y suaves en punto medio (`p1 ≈ 18–20`): ni negros empastados ni aspecto grisáceo lavado; evitar `UnsharpMask` sobre masas oscuras o muchos chips para que no quede aspecto HDR/AI.
 
 ---
 
@@ -63,8 +65,10 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
 1. **Presentación 4 sabores:** [`budines-caseros.html`](budines-caseros.html) → [`budines-caseros.png`](budines-caseros.png) (foto [`../fotos/cuatro-budines-hero.jpg`](../fotos/cuatro-budines-hero.jpg))
 2. **Precios (por encargo):** [`precios.html`](precios.html) → [`precios.png`](precios.png) (foto [`../fotos/dos-budines-precios.jpg`](../fotos/dos-budines-precios.jpg))
 3. **Foto macro limpia (sin texto):** [`../fotos/macro-budines.png`](../fotos/macro-budines.png)
-4. **Limón divertida (`riquísimooos.`):** [`riquisimoosss.html`](riquisimoosss.html) → [`riquisimoosss.png`](riquisimoosss.png) (foto [`../fotos/macro-limon-hero.jpg`](../fotos/macro-limon-hero.jpg))
-5. **Chocolate (`ahora con chips.`):** [`chocolate-chips.html`](chocolate-chips.html) → [`chocolate-chips.png`](chocolate-chips.png) (foto [`../fotos/macro-chocolate-hero.jpg`](../fotos/macro-chocolate-hero.jpg), basada en la foto real [`../fotos/chocolate-chips-real-01.jpg`](../fotos/chocolate-chips-real-01.jpg))
+4. **Limón (`riquísimooos.`):** [`riquisimoosss.html`](riquisimoosss.html) → [`riquisimoosss.png`](riquisimoosss.png) (foto [`../fotos/macro-limon-hero.jpg`](../fotos/macro-limon-hero.jpg))
+5. **Naranja (`no dura nada.`):** [`naranja.html`](naranja.html) → [`naranja.png`](naranja.png) (foto [`../fotos/macro-naranja-hero.jpg`](../fotos/macro-naranja-hero.jpg))
+6. **Chips (`lleno de chips.`):** [`chips.html`](chips.html) → [`chips.png`](chips.png) (foto [`../fotos/macro-chips-hero.jpg`](../fotos/macro-chips-hero.jpg))
+7. **Chocolate (`ahora con chips.`):** [`chocolate-chips.html`](chocolate-chips.html) → [`chocolate-chips.png`](chocolate-chips.png) (foto [`../fotos/macro-chocolate-hero.jpg`](../fotos/macro-chocolate-hero.jpg), basada en la foto real [`../fotos/chocolate-chips-real-01.jpg`](../fotos/chocolate-chips-real-01.jpg))
 
 ---
 
