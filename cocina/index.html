@@ -104,12 +104,17 @@ b { font-weight: 800; }
 .hornada { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; animation: entrar .35s cubic-bezier(.2, .9, .3, 1.2) both; }
 .hornada .n { width: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .hornada .moldes { display: flex; gap: 4px; }
+.moldes { flex-wrap: wrap; max-width: 210px; }
 .molde { width: 26px; height: 16px; border-radius: 5px 5px 4px 4px; background: var(--c); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12); }
 .molde.vacio { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(13, 52, 57, .18); }
 .tam { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 800; color: var(--ink-2); }
-.seg { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(13, 52, 57, .07); }
-.seg button { min-width: 58px; height: 42px; border-radius: 12px; font-weight: 900; font-size: 18px; color: var(--ink-2); transition: background .2s, color .2s, box-shadow .2s; }
-.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 8px -2px rgba(8, 52, 58, .25); }
+.paso-tam { display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 18px; background: rgba(13, 52, 57, .07); }
+.paso-tam button { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 2px 8px -2px rgba(8, 52, 58, .25); transition: transform .12s, opacity .2s; }
+.paso-tam button:active { transform: scale(.9); }
+.paso-tam button[disabled] { opacity: .35; pointer-events: none; }
+.paso-tam svg { width: 20px; height: 20px; }
+.paso-tam b { min-width: 44px; text-align: center; font-size: 28px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.paso-tam b.bump { animation: bump .28s cubic-bezier(.3, 1.6, .5, 1); }
 .totales { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 15px; }
 .totales div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(13, 52, 57, .08); padding: 5px 0; }
 .totales span { color: var(--ink-2); font-weight: 600; }
@@ -788,7 +793,7 @@ function vistaPlan() {
       <div class="resumen glass">
         <div><h2>${total ? `${total} ${total === 1 ? 'budín' : 'budines'}` : 'Elegí cuántos'}</h2>
           <div class="sub">${tandas.length ? `${tandas.length} ${tandas.length === 1 ? 'tanda' : 'tandas'} · 1 por vez en el horno${nT ? ` · termina ≈ ${hora(fin)}` : ''}` : `Tandas de ${S.tam} budines de 500 g`}</div></div>
-        <div class="tam"><span>Budines por tanda</span><div class="seg">${[4, 6].map(n => `<button data-a="tam" data-n="${n}" aria-pressed="${S.tam === n}">${n}</button>`).join('')}</div></div>
+        <div class="tam"><span>Budines por tanda</span><div class="paso-tam"><button data-a="tam" data-d="-1" aria-label="Tandas más chicas" ${S.tam <= 1 ? 'disabled' : ''}>${IC.menos}</button><b data-num="tam">${S.tam}</b><button data-a="tam" data-d="1" aria-label="Tandas más grandes" ${S.tam >= 12 ? 'disabled' : ''}>${IC.mas}</button></div></div>
         ${tandas.length ? `<div class="hornadas">${tandas.map((t, i) => `<div class="hornada" style="--c:${R[t.sabor].c};animation-delay:${i * 30}ms"><span class="n">${i + 1}</span><span class="moldes">${Array.from({ length: Math.max(S.tam, t.n) }, (_, j) => `<i class="molde ${j < t.n ? '' : 'vacio'}"></i>`).join('')}</span>${R[t.sabor].n}${t.n < S.tam ? ` · ${t.n} ${t.n === 1 ? 'budín' : 'budines'}` : ''}${t.estado !== 'pendiente' ? ' · ' + ({ preparando: 'en preparación', horno: 'en el horno', enfriando: 'enfriando', lista: 'lista' }[t.estado]) : ''}</div>`).join('')}</div>
           <div class="totales">${totalesDe(tandas).map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`
           : `<div class="vacio-txt">Sumá budines con el +</div>`}
@@ -972,7 +977,7 @@ document.addEventListener('click', e => {
       const s = el.dataset.s; S.plan[s] = Math.max(0, Math.min(99, (S.plan[s] || 0) + (a === 'mas' ? 1 : -1)));
       UI.bump = s; guardar(); render(); break;
     }
-    case 'tam': S.tam = +el.dataset.n; guardar(); render(); break;
+    case 'tam': S.tam = Math.max(1, Math.min(12, S.tam + +el.dataset.d)); UI.bump = 'tam'; guardar(); render(); break;
     case 'probar': sonar(true); toast('Así suena la alarma', 'Subí el volumen si no se escucha bien', 3500); break;
     case 'empezar': {
       const previas = S.cocina ? S.cocina.tandas : [];
