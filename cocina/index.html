@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tandas">
+<meta name="theme-color" content="#dff1ee">
+<title>Tandas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d3439; --ink-2: #3f6267; --muted: #6c8a8e;
+  --teal: #0e7c7f; --teal-2: #13a39a; --teal-soft: rgba(19, 163, 154, .14);
+  --warm: #e86a34; --warm-soft: rgba(232, 106, 52, .14);
+  --ok: #1f9a62;
+  --glass: linear-gradient(140deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .40));
+  --glass-strong: linear-gradient(140deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .62));
+  --edge: rgba(255, 255, 255, .78);
+  --shadow: 0 18px 40px -22px rgba(8, 52, 58, .45), 0 2px 6px -2px rgba(8, 52, 58, .08);
+  --r: 28px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+  --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left); --sar: env(safe-area-inset-right);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (min-width: 761px) { html, body { overscroll-behavior: none; } }
+html, button, label, input { touch-action: manipulation; }
+body {
+  font-family: var(--font); color: var(--ink); font-size: 17px; line-height: 1.4;
+  -webkit-font-smoothing: antialiased; background: #d9efec; overflow-x: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+b { font-weight: 800; }
+
+/* Fondo con manchas para que el vidrio tenga qué refractar */
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(160deg, #e6f5f2 0%, #d3ece9 45%, #cfe5ee 100%); }
+.fondo i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .75; animation: flotar 26s ease-in-out infinite alternate; }
+.fondo i:nth-child(1) { width: 52vmax; height: 52vmax; left: -14vmax; top: -18vmax; background: #9fe0d4; }
+.fondo i:nth-child(2) { width: 44vmax; height: 44vmax; right: -12vmax; top: 18vh; background: #a9d3ec; animation-duration: 32s; }
+.fondo i:nth-child(3) { width: 36vmax; height: 36vmax; left: 28vw; bottom: -20vmax; background: #f6d2b5; opacity: .55; animation-duration: 38s; }
+@keyframes flotar { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.08); } }
+
+.glass {
+  background: var(--glass); border: 1px solid var(--edge); border-radius: var(--r);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .3), var(--shadow);
+}
+
+#app { height: 100%; }
+.pant {
+  height: 100%; display: grid; grid-template-rows: auto 1fr;
+  padding: calc(var(--sat) + 10px) calc(var(--sar) + 14px) calc(var(--sab) + 12px) calc(var(--sal) + 14px);
+  gap: 12px;
+}
+
+/* Barra superior */
+.barra { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 10px 8px 16px; border-radius: 22px; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; letter-spacing: -.02em; }
+.marca svg { width: 34px; height: 34px; }
+.barra .tit { font-weight: 800; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra .sp { flex: 1; }
+.ico { width: 46px; height: 46px; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .55); border: 1px solid var(--edge); flex: none; transition: transform .15s; }
+.ico:active { transform: scale(.92); }
+.ico svg { width: 22px; height: 22px; }
+.pastilla { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; height: 46px; border-radius: 16px; font-weight: 800; background: rgba(255, 255, 255, .55); border: 1px solid var(--edge); white-space: nowrap; transition: transform .15s; }
+.pastilla:active { transform: scale(.96); }
+.pastilla svg { width: 20px; height: 20px; }
+.pastilla.oscura { background: var(--ink); color: #eafaf7; border-color: var(--ink); }
+.pantalla-on { font-size: 13px; font-weight: 700; color: var(--teal); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pantalla-on svg { width: 16px; height: 16px; }
+
+/* ---------- PLAN ---------- */
+.plan { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; min-height: 0; }
+.sabores { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; }
+.sab { position: relative; padding: 20px 20px 18px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; min-height: 190px; }
+.sab::before { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; background: var(--c); opacity: .22; filter: blur(8px); transition: opacity .3s, transform .4s; }
+.sab.on::before { opacity: .45; transform: scale(1.25); }
+.sab .nom { font-weight: 900; font-size: 26px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+.sab .nom i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px rgba(255, 255, 255, .7); }
+.sab .num { font-weight: 900; font-size: 84px; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; text-align: center; }
+.sab .num.bump { animation: bump .28s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bump { 40% { transform: scale(1.14); } }
+.sab .ctrl { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sab .ctrl button { width: 64px; height: 64px; border-radius: 22px; display: grid; place-items: center; background: rgba(255, 255, 255, .7); border: 1px solid var(--edge); transition: transform .12s; }
+.sab .ctrl button.mas { background: var(--ink); color: #eafaf7; border-color: var(--ink); }
+.sab .ctrl button:active { transform: scale(.9); }
+.sab .ctrl svg { width: 26px; height: 26px; }
+.sab .reparto { font-size: 15px; font-weight: 700; color: var(--ink-2); text-align: center; min-height: 21px; }
+
+.resumen { padding: 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; }
+.resumen h2 { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+.resumen .sub { color: var(--ink-2); font-weight: 700; margin-top: 4px; }
+.hornadas { display: flex; flex-direction: column; gap: 6px; }
+.hornada { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; animation: entrar .35s cubic-bezier(.2, .9, .3, 1.2) both; }
+.hornada .n { width: 26px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hornada .moldes { display: flex; gap: 4px; }
+.molde { width: 26px; height: 16px; border-radius: 5px 5px 4px 4px; background: var(--c); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .12); }
+.molde.vacio { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(13, 52, 57, .18); }
+.totales { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 15px; }
+.totales div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(13, 52, 57, .08); padding: 5px 0; }
+.totales span { color: var(--ink-2); font-weight: 600; }
+.totales b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.boton { height: 64px; border-radius: 22px; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform .15s, opacity .2s; }
+.boton:active { transform: scale(.97); }
+.boton.prim { background: linear-gradient(135deg, var(--teal-2), var(--teal)); color: #fff; box-shadow: 0 14px 30px -14px rgba(14, 124, 127, .8), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.boton.sec { background: rgba(255, 255, 255, .6); border: 1px solid var(--edge); }
+.boton.warm { background: linear-gradient(135deg, #f08a4b, var(--warm)); color: #fff; box-shadow: 0 14px 30px -14px rgba(232, 106, 52, .9), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.boton[disabled] { opacity: .45; pointer-events: none; }
+.boton svg { width: 24px; height: 24px; }
+.vacio-txt { color: var(--muted); font-weight: 700; text-align: center; padding: 22px 0; }
+
+/* ---------- COCINA ---------- */
+.cocina { display: grid; grid-template-columns: 250px minmax(0, 1fr) minmax(300px, 360px); gap: 12px; min-height: 0; }
+.riel { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; min-height: 0; padding: 2px; margin: -2px; scrollbar-width: none; }
+.riel::-webkit-scrollbar { display: none; }
+.ta { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; text-align: left; width: 100%; transition: transform .15s, background .2s, box-shadow .2s; }
+.ta:active { transform: scale(.97); }
+.ta .bola { width: 40px; height: 40px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--c); color: var(--ci); font-weight: 900; font-size: 17px; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12); }
+.ta .bola svg { width: 20px; height: 20px; }
+.ta .tx { min-width: 0; flex: 1; }
+.ta .t1 { display: block; font-weight: 800; font-size: 16px; line-height: 1.15; }
+.ta .t2 { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ta.sel { background: var(--glass-strong); box-shadow: inset 0 0 0 2px var(--teal-2), var(--shadow); }
+.ta.horno { background: linear-gradient(120deg, rgba(255, 214, 186, .9), rgba(255, 236, 220, .75)); }
+.ta.horno .bola { animation: calor 2.4s ease-in-out infinite; }
+@keyframes calor { 50% { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .12), 0 0 0 6px rgba(232, 106, 52, .22); } }
+.ta.lista { opacity: .6; }
+.ta.lista .bola { background: var(--ok); color: #fff; }
+.ta .tm { font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ta .tm.over, .over { color: var(--warm); }
+.riel h4 { margin: 8px 6px 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* Panel central */
+.paso { display: flex; flex-direction: column; padding: 22px 26px 20px; min-height: 0; overflow: hidden; }
+.paso .cab { display: flex; align-items: center; gap: 12px; }
+.etq { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 14px; background: var(--c); color: var(--ci); }
+.puntos { display: flex; gap: 6px; margin-left: auto; }
+.puntos i { width: 9px; height: 9px; border-radius: 99px; background: rgba(13, 52, 57, .15); transition: width .3s, background .3s; }
+.puntos i.ya { background: var(--teal-2); }
+.puntos i.ac { width: 26px; background: var(--teal); }
+.cuerpo { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding-top: 14px; }
+.cuerpo .num-paso { font-weight: 800; color: var(--teal); font-size: 15px; letter-spacing: .02em; }
+.cuerpo h1 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.05; margin: 4px 0 14px; font-weight: 900; letter-spacing: -.03em; }
+.cuerpo .txt { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.45; color: var(--ink); font-weight: 600; max-width: 40em; }
+.cuerpo .txt b { color: var(--teal); }
+.cuerpo .nota { margin-top: 12px; font-size: 16px; color: var(--ink-2); font-weight: 700; display: flex; gap: 8px; }
+.cuerpo .nota svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--teal); }
+.anim-der { animation: entraDer .38s cubic-bezier(.2, .9, .25, 1) both; }
+.anim-izq { animation: entraIzq .38s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes entraDer { from { opacity: 0; transform: translateX(36px); } }
+@keyframes entraIzq { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+.nav-paso { display: flex; gap: 10px; padding-top: 14px; }
+.nav-paso .boton { flex: 1; }
+.nav-paso .boton.atras { flex: 0 0 96px; }
+
+/* Temporizador de paso */
+.reloj { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 14px 18px 14px 14px; border-radius: 24px; background: rgba(255, 255, 255, .55); border: 1px solid var(--edge); max-width: 520px; animation: entrar .3s both; }
+.anillo { position: relative; width: 92px; height: 92px; flex: none; }
+.anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anillo circle { fill: none; stroke-width: 9; }
+.anillo .base { stroke: rgba(13, 52, 57, .1); }
+.anillo .prog { stroke: url(#grad); stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+.anillo .prog.warm { stroke: var(--warm); }
+.anillo .cen { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.reloj .rt { flex: 1; min-width: 0; }
+.reloj .r1 { font-weight: 800; font-size: 18px; }
+.reloj .r2 { color: var(--ink-2); font-weight: 700; font-size: 15px; }
+.reloj .acc { display: flex; gap: 8px; }
+
+/* Secuencia de alternado */
+.seq { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.seq button { padding: 14px 16px; border-radius: 18px; font-weight: 800; font-size: 18px; background: rgba(255, 255, 255, .6); border: 1px solid var(--edge); display: flex; align-items: center; gap: 8px; transition: transform .12s, background .2s, color .2s; }
+.seq button:active { transform: scale(.94); }
+.seq button.ya { background: var(--teal); color: #fff; border-color: var(--teal); }
+.seq button.ya svg { animation: pop .3s cubic-bezier(.3, 1.8, .5, 1); }
+.seq button svg { width: 18px; height: 18px; }
+.seq .flecha { align-self: center; color: var(--muted); font-weight: 900; }
+@keyframes pop { from { transform: scale(0); } }
+
+/* Horno */
+.horno-v { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; }
+.horno-v .anillo { width: clamp(160px, 16vw, 230px); height: clamp(160px, 16vw, 230px); }
+.horno-v .anillo circle { stroke-width: 14; }
+.horno-v .anillo .cen { font-size: clamp(34px, 3.4vw, 50px); }
+.horno-v .anillo .cen small { display: block; font-size: 15px; font-weight: 800; color: var(--muted); letter-spacing: .02em; text-align: center; margin-top: -4px; }
+.hitos { display: flex; flex-direction: column; gap: 8px; }
+.hito { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 16px; font-weight: 700; font-size: 16.5px; line-height: 1.25; color: var(--ink-2); transition: background .3s, color .3s; }
+.hito .min { flex: none; width: 34px; font-weight: 900; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hito.ya { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(13, 52, 57, .25); }
+.hito.ac { background: var(--warm-soft); color: var(--ink); }
+.hito.ac .min { color: var(--warm); }
+
+/* Ingredientes */
+.ings { display: flex; flex-direction: column; padding: 16px 14px 12px; min-height: 0; }
+.ings .ih { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 6px 8px; }
+.ings .ih b { font-size: 19px; font-weight: 900; }
+.ings .ih span { font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ilista { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(46px, 1fr); gap: 4px; overflow-y: auto; scrollbar-width: none; }
+.ilista::-webkit-scrollbar { display: none; }
+.ing { display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-radius: 16px; text-align: left; width: 100%; min-height: 46px; transition: background .25s, transform .15s, opacity .25s; }
+.ing:active { transform: scale(.98); }
+.ing .ck { width: 24px; height: 24px; border-radius: 8px; flex: none; border: 2px solid rgba(13, 52, 57, .22); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.ing .ck svg { width: 15px; height: 15px; color: #fff; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.ing .in { flex: 1; min-width: 0; }
+.ing .n { font-weight: 800; font-size: 16.5px; line-height: 1.15; }
+.ing .e { font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+.ing .q { font-weight: 900; font-size: 24px; letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.ing .q small { font-size: 15px; font-weight: 800; color: var(--ink-2); margin-left: 2px; }
+.ing.foco { background: rgba(255, 255, 255, .85); box-shadow: inset 0 0 0 2px var(--teal-2); }
+.ing.foco .q { color: var(--teal); }
+.ing.ok .ck { background: var(--ok); border-color: var(--ok); }
+.ing.ok .ck svg { opacity: 1; transform: scale(1); }
+.ing.ok .n, .ing.ok .q { opacity: .45; }
+.ings .pie { font-size: 13.5px; font-weight: 700; color: var(--muted); padding: 8px 8px 0; }
+
+/* Antes de empezar */
+.checks { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.chk { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, .5); border: 1px solid var(--edge); font-weight: 700; font-size: 19px; text-align: left; transition: background .2s; }
+.chk .ck { width: 30px; height: 30px; border-radius: 10px; border: 2px solid rgba(13, 52, 57, .22); display: grid; place-items: center; flex: none; transition: background .2s, border-color .2s; }
+.chk .ck svg { width: 18px; height: 18px; color: #fff; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.chk.ok { background: rgba(31, 154, 98, .1); }
+.chk.ok .ck { background: var(--ok); border-color: var(--ok); }
+.chk.ok .ck svg { opacity: 1; transform: none; }
+
+/* Aviso de próxima tanda */
+.aviso { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 18px; background: var(--warm-soft); font-weight: 700; font-size: 16px; margin-bottom: 4px; animation: entrar .3s both; }
+.aviso svg { width: 22px; height: 22px; color: var(--warm); flex: none; }
+.aviso b { font-variant-numeric: tabular-nums; }
+
+/* Toast y alarma */
+#toast { position: fixed; left: 50%; top: calc(var(--sat) + 80px); z-index: 30; transform: translate(-50%, -20px); opacity: 0; pointer-events: none; transition: .35s cubic-bezier(.2, .9, .3, 1.2); padding: 14px 20px; border-radius: 22px; font-weight: 800; font-size: 17px; max-width: min(560px, calc(100% - 28px)); display: flex; gap: 12px; align-items: center; }
+#toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#toast svg { width: 24px; height: 24px; color: var(--teal); flex: none; }
+#toast .sm { display: block; font-weight: 700; font-size: 15px; color: var(--ink-2); }
+
+.velo { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(13, 52, 57, .28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: aparecer .25s both; }
+@keyframes aparecer { from { opacity: 0; } }
+.alarma { position: relative; width: min(520px, 100%); padding: 34px 28px 24px; text-align: center; background: var(--glass-strong); animation: subir .4s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes subir { from { transform: translateY(30px) scale(.94); opacity: 0; } }
+.alarma .campana { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #f39a5f, var(--warm)); color: #fff; }
+.alarma .campana.teal { background: linear-gradient(135deg, var(--teal-2), var(--teal)); }
+.alarma .campana svg { width: 46px; height: 46px; animation: sacudir 1s ease-in-out infinite; }
+.alarma .campana::before, .alarma .campana::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid currentColor; color: var(--warm); animation: onda 1.6s ease-out infinite; }
+.alarma .campana.teal::before, .alarma .campana.teal::after { color: var(--teal-2); }
+.alarma .campana::after { animation-delay: .8s; }
+@keyframes onda { from { transform: scale(1); opacity: .7; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes sacudir { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(0); } }
+.alarma .q { font-size: 15px; font-weight: 800; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.alarma h2 { margin: 4px 0 8px; font-size: 34px; line-height: 1.08; font-weight: 900; letter-spacing: -.03em; }
+.alarma p { margin: 0 0 22px; font-size: 19px; font-weight: 600; color: var(--ink-2); }
+.alarma .bts { display: flex; flex-direction: column; gap: 10px; }
+.alarma .bts .fila { display: flex; gap: 10px; }
+.alarma .bts .fila .boton { flex: 1; }
+.dialogo { width: min(460px, 100%); padding: 26px 24px 20px; background: var(--glass-strong); animation: subir .35s cubic-bezier(.2, .9, .3, 1.15) both; }
+.dialogo h2 { margin: 0 0 8px; font-size: 26px; font-weight: 900; letter-spacing: -.02em; }
+.dialogo p { margin: 0 0 20px; font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.dialogo .fila { display: flex; gap: 10px; }
+.dialogo .fila .boton { flex: 1; height: 56px; font-size: 18px; }
+
+/* Tamaños intermedios: iPad vertical */
+@media (max-width: 1080px) {
+  .cocina { grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); grid-template-rows: auto minmax(0, 1fr); }
+  .riel { grid-column: 1 / -1; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 2px; }
+  .riel h4 { display: none; }
+  .riel .ta { width: auto; flex: none; padding: 10px 14px 10px 10px; }
+  .riel .ta .bola { width: 34px; height: 34px; }
+}
+/* Celular */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .pant { height: auto; min-height: 100%; grid-template-rows: auto auto; padding-left: calc(var(--sal) + 10px); padding-right: calc(var(--sar) + 10px); }
+  .barra { position: sticky; top: calc(var(--sat) + 6px); z-index: 10; min-height: 54px; padding-left: 12px; }
+  .marca { font-size: 20px; }
+  .plan { grid-template-columns: 1fr; }
+  .sabores { gap: 10px; }
+  .sab { padding: 16px 14px 14px; min-height: 196px; }
+  .sab .nom { font-size: 21px; }
+  .sab .num { font-size: 64px; }
+  .sab .ctrl button { width: 54px; height: 54px; border-radius: 18px; }
+  .resumen { overflow: visible; }
+  .cocina { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+  .riel { position: sticky; top: calc(var(--sat) + 70px); z-index: 9; margin: 0 -10px; padding: 2px 10px 6px; }
+  .riel .ta { -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+  .paso { padding: 18px 18px 16px; overflow: visible; }
+  .cuerpo { overflow: visible; }
+  .horno-v { grid-template-columns: 1fr; justify-items: stretch; }
+  .horno-v .anillo { justify-self: center; }
+  .horno-v .anillo { width: 230px; height: 230px; }
+  .ings { padding-bottom: 14px; }
+  .ilista { overflow: visible; }
+  .nav-paso .boton.atras { flex-basis: 72px; }
+  .totales { grid-template-columns: 1fr; }
+  .alarma h2 { font-size: 28px; }
+  .barra .tit { font-size: 17px; }
+  .oculto-cel { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="fondo"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19b5a8"/><stop offset="1" stop-color="#0e7c7f"/></linearGradient></defs></svg>
+<div id="app"></div>
+<div id="toast" class="glass" role="status" aria-live="polite"></div>
+<div id="capa"></div>
+
+<script>
+/* ================= Recetario Budines 2.3 (tandas de 4) ================= */
+const R = {
+  limon: {
+    n: 'Limón', c: '#f2cf3a', ci: '#4d3d00', citrico: true, fruta: ['limón', 'limones'], jugoPor: 35, rallPor: 5.5,
+    ings: [
+      ['leche', 'Leche', 215, 'ml'],
+      ['jugo', 'Jugo de limón', 80, 'ml'],
+      ['azucar', 'Azúcar común', 390, 'g'],
+      ['ralladura', 'Ralladura de limón', [20, 24], 'g'],
+      ['huevos', 'Huevos grandes', 6, 'u'],
+      ['aceite', 'Aceite neutro', 255, 'ml'],
+      ['vainilla', 'Esencia de vainilla', 8, 'ml'],
+      ['harina', 'Harina leudante', 550, 'g', '≈ 4½ tazas + 1 cda'],
+      ['polvo', 'Polvo de hornear', 2.5, 'g'],
+      ['sal', 'Sal fina', 2, 'g'],
+    ],
+  },
+  naranja: {
+    n: 'Naranja', c: '#f58d45', ci: '#4a1d00', citrico: true, fruta: ['naranja', 'naranjas'], jugoPor: 75, rallPor: 9,
+    ings: [
+      ['leche', 'Leche', 190, 'ml'],
+      ['jugo', 'Jugo de naranja', 110, 'ml'],
+      ['azucar', 'Azúcar común', 390, 'g'],
+      ['ralladura', 'Ralladura de naranja', [22, 28], 'g'],
+      ['huevos', 'Huevos grandes', 6, 'u'],
+      ['aceite', 'Aceite neutro', 255, 'ml'],
+      ['vainilla', 'Esencia de vainilla', 8, 'ml'],
+      ['harina', 'Harina leudante', 550, 'g', '≈ 4½ tazas + 1 cda'],
+      ['polvo', 'Polvo de hornear', 2.5, 'g'],
+      ['sal', 'Sal fina', 2, 'g'],
+    ],
+  },
+  chips: {
+    n: 'Chips', c: '#d1a273', ci: '#3d2410',
+    ings: [
+      ['azucar', 'Azúcar común', 390, 'g'],
+      ['huevos', 'Huevos grandes', 6, 'u'],
+      ['aceite', 'Aceite neutro', 255, 'ml'],
+      ['vainilla', 'Esencia de vainilla', 8, 'ml'],
+      ['leche', 'Leche', 290, 'ml'],
+      ['harina', 'Harina leudante', 550, 'g', '≈ 4½ tazas + 1 cda'],
+      ['polvo', 'Polvo de hornear', 2.5, 'g'],
+      ['sal', 'Sal fina', 2, 'g'],
+      ['chipsMasa', 'Chips para la masa', 150, 'g', '≈ 1 taza'],
+      ['chipsArriba', 'Chips para arriba', 50, 'g', '≈ ¼ taza'],
+    ],
+  },
+  chocolate: {
+    n: 'Chocolate', c: '#6b4532', ci: '#fff3ea',
+    ings: [
+      ['azucar', 'Azúcar común', 390, 'g'],
+      ['huevos', 'Huevos grandes', 6, 'u'],
+      ['aceite', 'Aceite neutro', 255, 'ml'],
+      ['vainilla', 'Esencia de vainilla', 8, 'ml'],
+      ['leche', 'Leche', 320, 'ml'],
+      ['harina', 'Harina leudante', 490, 'g', '≈ 4 tazas + 1 cda'],
+      ['cacao', 'Cacao amargo', 60, 'g', '≈ ½ taza + 1½ cda'],
+      ['polvo', 'Polvo de hornear', 2.5, 'g'],
+      ['sal', 'Sal fina', 2, 'g'],
+      ['chipsArriba', 'Chips para arriba', 50, 'g', '≈ ¼ taza'],
+    ],
+  },
+};
+const ORDEN = ['limon', 'naranja', 'chips', 'chocolate'];
+// La tanda siguiente se empieza a los 15 min de horno: así está lista cuando sale la anterior (33–40 min).
+const HORNO_MIN = 40, ENFRIAR_MIN = 60, PREPARAR_MIN = 20, ARRANCAR_SIG = 15;
+
+/* ================= Utilidades ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const coma = v => String(v).replace('.', ',');
+const uid = () => Math.random().toString(36).slice(2, 9);
+function frac(v) {
+  const q = Math.round(v * 4) / 4, e = Math.floor(q), r = Math.round((q - e) * 4);
+  const s = ['', '¼', '½', '¾'][r];
+  return e ? e + s : (s || '0');
+}
+function redondear(v) {
+  if (v >= 50) return Math.round(v / 5) * 5;
+  if (v >= 10) return Math.round(v);
+  return Math.round(v * 2) / 2;
+}
+function tazas(t) {
+  const cerca = Math.round(t * 4) / 4;
+  if (cerca && Math.abs(t - cerca) * 16 <= 1) return '≈ ' + frac(cerca) + (cerca > 1 ? ' tazas' : ' taza');
+  const q = Math.floor(t * 4) / 4, cda = Math.round((t - q) * 16 * 2) / 2;
+  const tz = q ? frac(q) + (q > 1 ? ' tazas' : ' taza') : '';
+  if (cda < .5) return '≈ ' + (tz || frac(t) + ' taza');
+  return '≈ ' + (tz ? tz + ' + ' : '') + frac(cda) + ' cda';
+}
+const reloj = ms => {
+  const neg = ms < 0, s = Math.round(Math.abs(ms) / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  const t = h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`;
+  return (neg ? '+' : '') + t;
+};
+const hora = d => d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+/* Cantidades de un ingrediente para una tanda de n budines */
+function ing(tanda, k) {
+  const r = R[tanda.sabor], d = r.ings.find(x => x[0] === k);
+  if (!d) return null;
+  const f = tanda.n / 4, [, nombre, q, u, eq1] = d;
+  const o = { k, nombre, u };
+  if (u === 'u') { // huevos
+    const h = q * f;
+    o.v = frac(h); o.unidad = h === 1 ? 'huevo' : 'huevos';
+    const ent = Math.floor(h);
+    o.eq = (h % 1 ? `${ent ? ent + (ent === 1 ? ' entero' : ' enteros') + ' + ' : ''}la mitad de 1 batido · ` : '') + `≈ ${Math.round(h * 50)} g sin cáscara`;
+    return o;
+  }
+  if (Array.isArray(q)) {
+    o.v = q.map(x => redondear(x * f)).map(coma).join('–'); o.unidad = u;
+    const prom = (q[0] + q[1]) / 2 * f;
+    const fr = Math.max(1, Math.round(prom / r.rallPor));
+    o.eq = `≈ ${fr} ${fr === 1 ? r.fruta[0] : r.fruta[1]}`;
+    return o;
+  }
+  const v = q * f;
+  o.v = coma(redondear(v)); o.unidad = u; o.num = v;
+  if (f === 1 && eq1) o.eq = eq1;
+  else switch (k) {
+    case 'leche': o.eq = `≈ ${Math.round(v * 1.03 / 5) * 5} g`; break;
+    case 'jugo': { const fr = frac(Math.max(.5, Math.round(v / r.jugoPor * 2) / 2)); o.eq = `≈ ${fr} ${fr === '1' || fr === '½' ? r.fruta[0] : r.fruta[1]} · de los que rallaste`; break; }
+    case 'azucar': o.eq = tazas(v / 200); break;
+    case 'aceite': o.eq = `≈ ${Math.round(v * .92 / 5) * 5} g`; break;
+    case 'vainilla': o.eq = `${frac(v / 5)} cdta`; break;
+    case 'harina': o.eq = tazas(v / 120); break;
+    case 'cacao': o.eq = tazas(v / 100); break;
+    case 'polvo': o.eq = `${frac(Math.max(.25, v / 5))} cdta`; break;
+    case 'sal': o.eq = f < 1 ? '1 pizca chica' : '1 pizca'; break;
+    case 'chipsMasa': case 'chipsArriba': o.eq = tazas(v / 160); break;
+  }
+  if (k === 'vainilla' && f === 1) o.eq = '1½ cdta';
+  if (k === 'polvo' && f === 1) o.eq = '½ cdta';
+  return o;
+}
+const cant = (t, k) => { const o = ing(t, k); return o ? `${o.v}${o.u === 'u' ? '' : ' ' + o.unidad}` : ''; };
+
+/* Pasos de una tanda */
+function pasos(t) {
+  const r = R[t.sabor], a = k => cant(t, k), L = [];
+  L.push({ t: 'Pesá todo', d: `Medí cada ingrediente de la lista y tildalo cuando lo tengas listo.`, nota: 'Huevos y leche a temperatura ambiente.', todo: true });
+  if (r.citrico) {
+    L.push({ t: 'Cortá la leche', d: `Mezclá <b>${a('leche')}</b> de leche con <b>${a('jugo')}</b> de jugo de ${r.fruta[0]}. Dejala reposar hasta que corte apenas.`, nota: 'Mientras corta, seguí con el paso siguiente.', ings: ['leche', 'jugo'], timer: { min: 7, label: 'Leche cortando', rango: '5 a 10 min', fin: 'La leche ya cortó', msg: 'Si todavía no se ve cortada, dale unos minutos más (hasta 10).' } });
+    L.push({ t: 'Frotá azúcar y ralladura', d: `Frotá los <b>${a('azucar')}</b> de azúcar con la ralladura (<b>${a('ralladura')}</b>), con los dedos, hasta que quede húmedo y perfumado.`, ings: ['azucar', 'ralladura'], timer: { min: 1, label: 'Frotando', rango: '30 a 60 seg', suave: true, fin: 'Ya está frotado', msg: 'Pasá al paso siguiente: los huevos.' } });
+    L.push({ t: 'Batí con los huevos', d: `Sumá los <b>${a('huevos')} huevos</b> y batí a velocidad media hasta que la mezcla esté bien clara y espumosa.`, ings: ['huevos'], timer: { min: 5, label: 'Batiendo', rango: '5 min · velocidad media', fin: 'Batido listo', msg: 'Tiene que estar bien clara y espumosa.' } });
+  } else {
+    L.push({ t: 'Batí azúcar y huevos', d: `Batí <b>${a('azucar')}</b> de azúcar con los <b>${a('huevos')} huevos</b> a velocidad media, hasta que esté bien clara y espumosa.`, ings: ['azucar', 'huevos'], timer: { min: 5, label: 'Batiendo', rango: '5 min · velocidad media', fin: 'Batido listo', msg: 'Tiene que estar bien clara y espumosa.' } });
+  }
+  L.push({ t: 'Aceite y vainilla', d: `Con la batidora andando, sumá los <b>${a('aceite')}</b> de aceite de a poco, en hilo. Después la vainilla: <b>${a('vainilla')}</b> (${ing(t, 'vainilla').eq}).`, ings: ['aceite', 'vainilla'] });
+  if (t.sabor === 'chocolate') {
+    L.push({ t: 'Tamizá los secos', d: `En otro bowl tamizá juntos <b>${a('harina')}</b> de harina, <b>${a('cacao')}</b> de cacao, el polvo de hornear y la sal.`, ings: ['harina', 'cacao', 'polvo', 'sal'] });
+  } else {
+    L.push({ t: 'Mezclá los secos', d: `En otro bowl mezclá <b>${a('harina')}</b> de harina con el polvo de hornear y la sal.`, nota: t.sabor === 'chips' ? 'Si los chips son pesados, pasalos por 1 cda de esta harina.' : '', ings: ['harina', 'polvo', 'sal'] });
+  }
+  L.push({ t: 'Alterná secos y líquido', d: `Con espátula, en este orden. Integrá suave, solo hasta que desaparezca la harina.`, nota: 'Si queda más espesa que siempre, sumá leche de a 20 ml.', ings: r.citrico ? ['leche', 'jugo'] : ['leche'], seq: r.citrico ? 'leche cortada' : 'leche' });
+  if (t.sabor === 'chips') L.push({ t: 'Sumá los chips', d: `Integrá <b>${a('chipsMasa')}</b> de chips a la mezcla. Guardá <b>${a('chipsArriba')}</b> para arriba.`, ings: ['chipsMasa'] });
+  const arriba = r.ings.some(x => x[0] === 'chipsArriba') ? ` Repartí <b>${a('chipsArriba')}</b> de chips por arriba${t.sabor === 'chocolate' ? ' (solo arriba, no en la masa)' : ''}.` : '';
+  L.push({ t: 'A los moldes y al horno', d: `Llená ${t.n === 1 ? 'el molde' : `los ${t.n} moldes`} hasta ¾ como máximo.${arriba} Pasá la punta de un cuchillo apenas aceitado por el centro.`, nota: 'Directo al horno, sin dejar reposar la mezcla. Si sobra masa, hacé un budincito aparte.', ings: arriba ? ['chipsArriba'] : [], horno: true });
+  return L;
+}
+
+/* ================= Estado ================= */
+const LS = 'tandas.v1';
+let S = (() => { try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } })() || {};
+S.plan = S.plan || { limon: 0, naranja: 0, chips: 0, chocolate: 0 };
+S.vista = S.cocina ? (S.vista || 'cocina') : 'plan';
+const guardar = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+const UI = { animDir: '', ultimaClave: '', alarmas: [], bump: null };
+
+function armarTandas(plan, previas = []) {
+  // Mantiene las tandas ya empezadas; las pendientes se rearman según el plan.
+  const quedan = previas.filter(t => t.estado !== 'pendiente' || t.paso > 0 || Object.keys(t.checks || {}).length);
+  const ya = {}; quedan.forEach(t => (ya[t.sabor] = (ya[t.sabor] || 0) + t.n));
+  const nuevas = [];
+  ORDEN.forEach(s => {
+    let falta = Math.max(0, (plan[s] || 0) - (ya[s] || 0));
+    while (falta > 0) { const n = Math.min(4, falta); nuevas.push({ id: uid(), sabor: s, n, paso: 0, estado: 'pendiente', checks: {}, seq: 0 }); falta -= n; }
+  });
+  return [...quedan, ...nuevas];
+}
+function totalesDe(tandas) {
+  const T = {}, add = (k, v) => (T[k] = (T[k] || 0) + v);
+  tandas.forEach(t => {
+    const f = t.n / 4;
+    R[t.sabor].ings.forEach(([k, , q]) => add(k, (Array.isArray(q) ? (q[0] + q[1]) / 2 : q) * f));
+    if (t.sabor === 'limon') add('limones', 4 * f);
+    if (t.sabor === 'naranja') add('naranjas', 3 * f);
+    add('budines', t.n);
+  });
+  const g = v => v >= 1000 ? coma(Math.round(v / 10) / 100) + ' kg' : Math.round(v / 5) * 5 + ' g';
+  const ml = v => v >= 1000 ? coma(Math.round(v / 10) / 100) + ' L' : Math.round(v / 5) * 5 + ' ml';
+  const L = [];
+  if (T.harina) L.push(['Harina leudante', g(T.harina)]);
+  if (T.azucar) L.push(['Azúcar', g(T.azucar)]);
+  if (T.huevos) L.push(['Huevos', Math.ceil(T.huevos)]);
+  if (T.aceite) L.push(['Aceite', ml(T.aceite)]);
+  if (T.leche) L.push(['Leche', ml(T.leche)]);
+  if (T.vainilla) L.push(['Vainilla', Math.round(T.vainilla) + ' ml']);
+  if (T.limones) L.push(['Limones', Math.ceil(T.limones)]);
+  if (T.naranjas) L.push(['Naranjas', Math.ceil(T.naranjas)]);
+  if (T.cacao) L.push(['Cacao amargo', g(T.cacao)]);
+  if (T.chipsMasa || T.chipsArriba) L.push(['Chips', g((T.chipsMasa || 0) + (T.chipsArriba || 0))]);
+  if (T.polvo) L.push(['Polvo de hornear', Math.round(T.polvo) + ' g']);
+  if (T.budines) L.push(['Moldes y bolsas', T.budines]);
+  return L;
+}
+
+/* ================= Sonido ================= */
+let AC = null, master = null;
+function audio() {
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    AC = new C();
+    const comp = AC.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 6;
+    master = AC.createGain(); master.gain.value = 1; master.connect(comp).connect(AC.destination);
+    const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(0);
+  }
+  if (AC.state !== 'running') AC.resume().catch(() => {});
+  return AC;
+}
+function nota(f, t0, dur, vol) {
+  const ac = AC;
+  [[1, vol], [2, vol * .28], [3.01, vol * .12]].forEach(([m, v]) => {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = f * m;
+    g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur / m);
+    o.connect(g).connect(master); o.start(t0); o.stop(t0 + dur + .05);
+  });
+}
+function sonar(fuerte) {
+  const ac = audio(); if (!ac) return;
+  const t = ac.currentTime + .03;
+  if (fuerte) [[880, 0], [1108.7, .13], [1318.5, .26], [880, .62], [1108.7, .75], [1318.5, .88]].forEach(([f, d]) => nota(f, t + d, .9, .55));
+  else [[987.8, 0], [1318.5, .16]].forEach(([f, d]) => nota(f, t + d, 1.1, .45));
+}
+let lazo = null, lazoHasta = 0;
+function alarmaSonando(on) {
+  clearInterval(lazo); lazo = null;
+  if (!on) return;
+  lazoHasta = Date.now() + 3 * 60000;
+  sonar(true);
+  lazo = setInterval(() => { if (Date.now() > lazoHasta) { clearInterval(lazo); lazo = null; return; } sonar(true); }, 2200);
+}
+document.addEventListener('pointerdown', () => { audio(); pedirPantalla(); }, { passive: true });
+
+/* ================= Pantalla encendida ================= */
+let wake = null;
+async function pedirPantalla() {
+  if (!('wakeLock' in navigator) || S.vista !== 'cocina' || document.visibilityState !== 'visible' || wake) return;
+  try { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; pintarPantalla(); }); } catch (e) { wake = null; }
+  pintarPantalla();
+}
+function pintarPantalla() { const el = $('#pant-on'); if (el) el.hidden = !wake; }
+
+/* ================= Temporizadores ================= */
+const timers = () => (S.cocina ? S.cocina.timers : []);
+const timer = id => timers().find(x => x.id === id);
+function crearTimer(o) {
+  const t = { id: o.id, kind: o.kind, tanda: o.tanda ?? null, label: o.label, start: Date.now(), dur: o.min * 60000, alerts: [] };
+  (o.alerts || []).forEach(a => t.alerts.push({ ...a, done: false }));
+  t.alerts.push({ at: o.min, fuerte: !o.suave, titulo: o.finTitulo || o.label, msg: o.finMsg || '', fin: true, done: false });
+  S.cocina.timers = timers().filter(x => x.id !== t.id).concat(t);
+  guardar();
+  return t;
+}
+function borrarTimer(id) { if (!S.cocina) return; S.cocina.timers = timers().filter(x => x.id !== id); UI.alarmas = UI.alarmas.filter(a => a.tid !== id); guardar(); }
+const restante = t => t.start + t.dur - Date.now();
+function hornoAlerts() {
+  return [
+    { at: ARRANCAR_SIG, tipo: 'proxima' },
+    { at: 25, suave: true, titulo: 'Mirá el color', msg: 'Si ya están muy dorados, cubrilos flojo con papel aluminio.' },
+    { at: 30, suave: true, titulo: 'Ya podés abrir el horno', msg: 'Primera prueba de palillo a los 33.' },
+    { at: 33, fuerte: true, titulo: 'Probá con un palillo', msg: 'Sacalos cuando salga con algunas migas húmedas, no limpio y seco.' },
+  ];
+}
+
+function tick() {
+  const ahora = Date.now();
+  let cambio = false;
+  timers().forEach(t => {
+    const vencidas = t.alerts.filter(a => !a.done && ahora >= t.start + a.at * 60000);
+    if (!vencidas.length) return;
+    vencidas.forEach(a => (a.done = true)); cambio = true;
+    disparar(t, vencidas[vencidas.length - 1]);
+  });
+  if (cambio) { guardar(); render(); }
+  document.querySelectorAll('[data-tm]').forEach(el => {
+    const t = timer(el.dataset.tm); if (!t) return;
+    const r = restante(t);
+    if (t.kind === 'enfriar' && r < 0) { el.textContent = 'ya fríos'; return; }
+    el.textContent = reloj(r); el.classList.toggle('over', r < 0);
+  });
+  document.querySelectorAll('[data-ring]').forEach(el => {
+    const t = timer(el.dataset.ring); if (!t) return;
+    const p = Math.min(1, Math.max(0, 1 - restante(t) / t.dur)), L = +el.dataset.len;
+    el.style.strokeDashoffset = L * (1 - p);
+    el.style.opacity = p < .004 ? 0 : 1;
+    el.classList.toggle('warm', restante(t) < 0 && t.kind !== 'enfriar');
+  });
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const ms = +el.dataset.en - ahora;
+    el.textContent = ms > 0 ? reloj(ms) : 'ahora';
+  });
+}
+function disparar(t, a) {
+  const td = S.cocina.tandas.find(x => x.id === t.tanda);
+  const quien = td ? `Tanda ${S.cocina.tandas.indexOf(td) + 1} · ${R[td.sabor].n}` : '';
+  if (a.tipo === 'proxima') {
+    const sig = S.cocina.tandas.find(x => x.estado === 'pendiente' || x.estado === 'preparando');
+    if (!sig || sig.estado === 'preparando' || sig.paso > 0) return;
+    sonar(false);
+    toast(`Empezá a preparar la tanda ${S.cocina.tandas.indexOf(sig) + 1}`, `${R[sig.sabor].n} · así entra al horno cuando sale la que está`, 9000);
+    return;
+  }
+  if (!a.fuerte) {
+    sonar(false); toast(a.titulo + (quien ? ' · ' + quien : ''), a.msg, 9000);
+    if (a.fin && t.kind === 'paso') borrarTimer(t.id);
+    return;
+  }
+  UI.alarmas.push({ tid: t.id, kind: t.kind, quien, titulo: a.titulo, msg: a.msg, fin: !!a.fin });
+  alarmaSonando(true);
+}
+
+/* ================= Acciones ================= */
+const tandaAct = () => S.cocina && S.cocina.cur >= 0 ? S.cocina.tandas[S.cocina.cur] : null;
+function irA(i, dir) {
+  if (!S.cocina) return;
+  const ant = S.cocina.cur;
+  S.cocina.cur = i;
+  UI.animDir = dir || (i > ant ? 'der' : 'izq');
+  guardar(); render();
+}
+function meterAlHorno(t) {
+  const otra = S.cocina.tandas.find(x => x.estado === 'horno' && x.id !== t.id);
+  const hacer = () => {
+    t.estado = 'horno'; t.paso = pasos(t).length - 1;
+    crearTimer({ id: 'h-' + t.id, kind: 'horno', tanda: t.id, min: HORNO_MIN, label: 'Horno', alerts: hornoAlerts(), finTitulo: 'Tiempo máximo', finMsg: 'Si el palillo sale con migas húmedas, sacalos ya.' });
+    const sig = S.cocina.tandas.findIndex(x => x.estado === 'pendiente' || x.estado === 'preparando');
+    toast(`Tanda ${S.cocina.tandas.indexOf(t) + 1} en el horno`, 'Horno en 2 · no abrir antes de los 30 min', 4000);
+    if (sig >= 0) irA(sig, 'der'); else render();
+  };
+  if (otra) dialogo('El horno está ocupado', `La tanda ${S.cocina.tandas.indexOf(otra) + 1} (${R[otra.sabor].n}) sigue adentro. La receta es de 1 sola bandeja. ¿La metés igual?`, 'Meter igual', hacer);
+  else hacer();
+}
+function sacar(t) {
+  borrarTimer('h-' + t.id);
+  t.estado = 'enfriando';
+  crearTimer({ id: 'e-' + t.id, kind: 'enfriar', tanda: t.id, min: ENFRIAR_MIN, label: 'Enfriando', suave: true, finTitulo: 'Ya deberían estar fríos', finMsg: 'Tocá la base: si está fría, embolsá. Pueden ir hasta 2 h.' });
+  guardar(); render();
+}
+function sumarHorno(t, min) {
+  const tm = timer('h-' + t.id); if (!tm) return;
+  const nuevoFin = Math.max(Date.now() - tm.start, tm.dur) + min * 60000;
+  tm.dur = nuevoFin;
+  tm.alerts.push({ at: nuevoFin / 60000, fuerte: true, titulo: 'Probá de nuevo', msg: 'Palillo: tiene que salir con algunas migas húmedas.', fin: true, done: false });
+  guardar(); render();
+}
+function embolsar(t) { borrarTimer('e-' + t.id); t.estado = 'lista'; guardar(); render(); }
+
+/* ================= Toast y diálogos ================= */
+let toastT;
+function toast(t1, t2, ms = 3000) {
+  const el = $('#toast');
+  el.innerHTML = `${IC.campana}<div>${t1}${t2 ? `<span class="sm">${t2}</span>` : ''}</div>`;
+  el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms);
+}
+$('#toast').addEventListener('click', () => $('#toast').classList.remove('on'));
+let dlg = null;
+function dialogo(titulo, txt, si, fn, no = 'Cancelar') { dlg = { titulo, txt, si, fn, no }; pintarCapa(); }
+function pintarCapa() {
+  const capa = $('#capa');
+  if (UI.alarmas.length) {
+    const a = UI.alarmas[0], esHorno = a.kind === 'horno';
+    const td = S.cocina && S.cocina.tandas.find(x => 'h-' + x.id === a.tid);
+    const ya = capa.dataset.k === a.tid + a.titulo;
+    capa.dataset.k = a.tid + a.titulo;
+    if (ya) return;
+    capa.innerHTML = `<div class="velo"><div class="alarma glass" role="alertdialog" aria-live="assertive">
+      <div class="campana ${esHorno ? '' : 'teal'}">${IC.campana}</div>
+      ${a.quien ? `<div class="q">${a.quien}</div>` : ''}
+      <h2>${a.titulo}</h2>${a.msg ? `<p>${a.msg}</p>` : ''}
+      <div class="bts">${esHorno && td ? `<button class="boton warm" data-a="al-sacar">${IC.check}Los saqué del horno</button>
+        <div class="fila"><button class="boton sec" data-a="al-mas" data-m="2">+2 min</button><button class="boton sec" data-a="al-mas" data-m="5">+5 min</button></div>
+        <button class="boton sec" data-a="al-ok">Silenciar</button>`
+        : `<button class="boton prim" data-a="al-ok">${IC.check}Listo</button>`}</div></div></div>`;
+    return;
+  }
+  capa.dataset.k = '';
+  if (dlg) {
+    capa.innerHTML = `<div class="velo" data-a="dlg-no"><div class="dialogo glass" data-stop>
+      <h2>${dlg.titulo}</h2><p>${dlg.txt}</p>
+      <div class="fila"><button class="boton sec" data-a="dlg-no">${dlg.no}</button><button class="boton prim" data-a="dlg-si">${dlg.si}</button></div></div></div>`;
+    return;
+  }
+  capa.innerHTML = '';
+}
+function cerrarAlarma() {
+  const a = UI.alarmas.shift();
+  if (a && a.fin && (a.kind === 'paso' || a.kind === 'precalentar')) borrarTimer(a.tid);
+  if (!UI.alarmas.length) alarmaSonando(false);
+  return a;
+}
+
+/* ================= Íconos ================= */
+const sv = (p, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  mas: sv('<path d="M12 5v14M5 12h14"/>', 2.6),
+  menos: sv('<path d="M5 12h14"/>', 2.6),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 3),
+  atras: sv('<path d="M15 5l-7 7 7 7"/>', 2.6),
+  sig: sv('<path d="M9 5l7 7-7 7"/>', 2.6),
+  campana: sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
+  fuego: sv('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.8 1.2 2.8 2.2 3.1C10.5 9 11 6 12 3z"/>'),
+  copo: sv('<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>'),
+  bolsa: sv('<path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+  reloj: sv('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>'),
+  play: sv('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', 1.5),
+  x: sv('<path d="M6 6l12 12M18 6L6 18"/>', 2.6),
+  lista: sv('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', 2.6),
+  sol: sv('<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 18.5h4"/>'),
+  info: sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/>', 2.4),
+  horno: sv('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><rect x="7" y="12" width="10" height="5" rx="1.5"/>'),
+};
+const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0e7c7f"/><path d="M14 33h36v11a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z" fill="#f5c26b"/><path d="M14 34c0-9 8-15 18-15s18 6 18 15z" fill="#e4a04a"/><path d="M17 31.5c1-6.3 7.2-10 15-10s14 3.7 15 10c-.3 2-2.3 2.4-3.3.8-1-1.5-2.8-1.2-3.2.7-.5 2.4-3.6 2.4-4.1 0-.4-1.8-2.6-2-3.6-.4-1.2 2.1-4 1.9-4.6-.3-.5-1.6-2.4-1.7-3.3-.2-1 1.9-3.8 1.7-4.2-.4-.3-1.4-1.9-1.7-2.8-.5-1 1.2-3 .9-2.9-.4z" fill="#fff6e8"/><path d="M24 39v6M32 39v6M40 39v6" stroke="#c9853a" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`;
+function anillo(id, size = 100, stroke = 9) {
+  const r = (size - stroke) / 2, L = 2 * Math.PI * r;
+  return `<svg viewBox="0 0 ${size} ${size}"><circle class="base" cx="${size / 2}" cy="${size / 2}" r="${r}" style="stroke-width:${stroke}"/><circle class="prog" data-ring="${id}" data-len="${L}" cx="${size / 2}" cy="${size / 2}" r="${r}" style="stroke-width:${stroke};stroke-dasharray:${L};stroke-dashoffset:${L}"/></svg>`;
+}
+
+/* ================= Vistas ================= */
+function render() {
+  const app = $('#app');
+  app.innerHTML = S.vista === 'cocina' && S.cocina ? vistaCocina() : vistaPlan();
+  pintarCapa(); tick();
+  if (UI.subir) { UI.subir = false; if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  const sel = document.querySelector('.riel .ta.sel');
+  if (sel && UI.riel !== sel.dataset.i) { UI.riel = sel.dataset.i; sel.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+  if (UI.bump) { const el = document.querySelector(`[data-num="${UI.bump}"]`); if (el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } UI.bump = null; }
+}
+
+function vistaPlan() {
+  const p = S.plan, total = ORDEN.reduce((a, s) => a + (p[s] || 0), 0);
+  const tandas = armarTandas(p, S.cocina ? S.cocina.tandas : []);
+  const enCurso = !!S.cocina;
+  const nT = tandas.filter(t => t.estado === 'pendiente' || t.estado === 'horno').length;
+  const fin = new Date(Date.now() + (PREPARAR_MIN + nT * HORNO_MIN) * 60000);
+  const reparto = n => { if (!n) return ''; const f = Math.floor(n / 4), r = n % 4; return [f ? `${f} ${f === 1 ? 'tanda' : 'tandas'}` : '', r ? `1 de ${r}` : ''].filter(Boolean).join(' + '); };
+  return `<div class="pant">
+    <div class="barra glass"><div class="marca">${LOGO}Tandas</div><div class="sp"></div>
+      <button class="ico" data-a="probar" aria-label="Probar sonido">${IC.campana}</button>
+      ${enCurso ? `<button class="pastilla oscura" data-a="a-cocina">${IC.fuego}Volver a la cocina</button>` : ''}</div>
+    <div class="plan">
+      <div class="sabores">${ORDEN.map(s => `<div class="sab glass ${p[s] ? 'on' : ''}" style="--c:${R[s].c}">
+        <div class="nom"><i></i>${R[s].n}</div>
+        <div class="num" data-num="${s}">${p[s] || 0}</div>
+        <div class="reparto">${reparto(p[s]) || '&nbsp;'}</div>
+        <div class="ctrl"><button data-a="menos" data-s="${s}" aria-label="Uno menos de ${R[s].n}">${IC.menos}</button><button class="mas" data-a="mas" data-s="${s}" aria-label="Uno más de ${R[s].n}">${IC.mas}</button></div>
+      </div>`).join('')}</div>
+      <div class="resumen glass">
+        <div><h2>${total ? `${total} ${total === 1 ? 'budín' : 'budines'}` : 'Elegí cuántos'}</h2>
+          <div class="sub">${tandas.length ? `${tandas.length} ${tandas.length === 1 ? 'tanda' : 'tandas'} · 1 por vez en el horno${nT ? ` · termina ≈ ${hora(fin)}` : ''}` : 'Tandas de 4 budines de 500 g'}</div></div>
+        ${tandas.length ? `<div class="hornadas">${tandas.map((t, i) => `<div class="hornada" style="--c:${R[t.sabor].c};animation-delay:${i * 30}ms"><span class="n">${i + 1}</span><span class="moldes">${[0, 1, 2, 3].map(j => `<i class="molde ${j < t.n ? '' : 'vacio'}"></i>`).join('')}</span>${R[t.sabor].n}${t.n < 4 ? ` · ${t.n} ${t.n === 1 ? 'budín' : 'budines'}` : ''}${t.estado !== 'pendiente' ? ' · ' + ({ preparando: 'en preparación', horno: 'en el horno', enfriando: 'enfriando', lista: 'lista' }[t.estado]) : ''}</div>`).join('')}</div>
+          <div class="totales">${totalesDe(tandas).map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`
+          : `<div class="vacio-txt">Sumá budines con el +</div>`}
+        <div class="cta">
+          <button class="boton prim" data-a="empezar" ${tandas.length ? '' : 'disabled'}>${IC.fuego}${enCurso ? 'Actualizar tandas y cocinar' : 'Empezar a cocinar'}</button>
+          ${enCurso ? `<button class="boton sec" data-a="terminar">Terminar y empezar de cero</button>` : ''}
+        </div>
+      </div>
+    </div></div>`;
+}
+
+function estadoTanda(t) {
+  if (t.estado === 'horno') return `En el horno · <span class="tm" data-tm="h-${t.id}"></span>`;
+  if (t.estado === 'enfriando') return `Enfriando · <span data-tm="e-${t.id}"></span>`;
+  if (t.estado === 'lista') return 'Embolsada';
+  const ps = pasos(t);
+  if (t.paso > 0) return `Paso ${t.paso + 1} de ${ps.length}`;
+  return `${t.n} ${t.n === 1 ? 'budín' : 'budines'}`;
+}
+function vistaCocina() {
+  const C = S.cocina, t = tandaAct();
+  const clave = (t ? t.id + ':' + t.paso + ':' + t.estado : 'antes');
+  const anim = clave !== UI.ultimaClave ? (UI.animDir === 'izq' ? 'anim-izq' : 'anim-der') : '';
+  if (anim && UI.ultimaClave) UI.subir = true;
+  UI.ultimaClave = clave; UI.animDir = '';
+  const pre = timer('pre');
+  const listas = C.tandas.filter(x => x.estado === 'lista').length;
+  const titulo = t ? `Tanda ${C.cur + 1} de ${C.tandas.length}` : 'Antes de empezar';
+  return `<div class="pant">
+    <div class="barra glass">
+      <button class="ico" data-a="a-plan" aria-label="Volver al plan">${IC.lista}</button>
+      <div class="tit">${titulo}</div><div class="sp"></div>
+      <span class="pantalla-on oculto-cel" id="pant-on" ${wake ? '' : 'hidden'}>${IC.sol}Pantalla encendida</span>
+      <span class="oculto-cel" style="font-weight:800;color:var(--ink-2);font-size:15px;white-space:nowrap">${listas}/${C.tandas.length} listas</span>
+      <button class="ico" data-a="probar" aria-label="Probar sonido">${IC.campana}</button>
+    </div>
+    <div class="cocina">
+      <div class="riel">
+        <button class="ta glass ${!t ? 'sel' : ''}" data-a="ir" data-i="-1" style="--c:#cfe9e5;--ci:var(--teal)">
+          <span class="bola">${IC.horno}</span><span class="tx"><span class="t1">Antes de empezar</span><span class="t2">${pre ? `Precalentando · <span data-tm="pre"></span>` : 'Horno y moldes'}</span></span></button>
+        <h4>Tandas</h4>
+        ${C.tandas.map((x, i) => `<button class="ta glass ${C.cur === i ? 'sel' : ''} ${x.estado}" data-a="ir" data-i="${i}" style="--c:${R[x.sabor].c};--ci:${R[x.sabor].ci}">
+          <span class="bola">${x.estado === 'lista' ? IC.check : x.estado === 'horno' ? IC.fuego : x.estado === 'enfriando' ? IC.copo : i + 1}</span>
+          <span class="tx"><span class="t1">${R[x.sabor].n}</span><span class="t2">${estadoTanda(x)}</span></span></button>`).join('')}
+      </div>
+      ${t ? panelTanda(t, anim) : panelAntes(anim)}
+      ${t ? panelIngs(t) : panelTotales()}
+    </div></div>`;
+}
+
+function panelAntes(anim) {
+  const C = S.cocina, a = C.antes || (C.antes = {}), pre = timer('pre');
+  const items = [['heladera', 'Sacá los huevos y la leche de la heladera'], ['bandeja', 'Moldes de papel sobre 1 sola bandeja'], ['rejilla', 'Rejilla al medio del horno']];
+  return `<div class="paso glass"><div class="cuerpo ${anim}">
+    <div class="num-paso">Horno Whirlpool · en 2</div>
+    <h1>Antes de empezar</h1>
+    <div class="checks">${items.map(([k, tx]) => `<button class="chk ${a[k] ? 'ok' : ''}" data-a="antes" data-k="${k}"><span class="ck">${IC.check}</span>${tx}</button>`).join('')}</div>
+    ${pre ? relojPaso('pre', 'Precalentando en 2', 'Mientras calienta, prepará la tanda 1', true)
+      : `<div class="reloj"><div class="anillo">${anillo('x')}<div class="cen">20:00</div></div><div class="rt"><div class="r1">Precalentar en 2</div><div class="r2">20 min · no en 3</div></div><button class="pastilla oscura" data-a="precalentar">${IC.play}Prender</button></div>`}
+    <div class="nota">${IC.info}<span>Si se oscurecen abajo, poné una bandeja vacía en el estante de más abajo, separada.</span></div>
+    ${'wakeLock' in navigator ? '' : `<div class="nota">${IC.sol}<span>Para que suenen las alarmas, la pantalla tiene que quedar prendida: poné el bloqueo automático en Nunca mientras cocinás (Ajustes › Pantalla y brillo).</span></div>`}
+  </div>
+  <div class="nav-paso"><button class="boton prim" data-a="ir" data-i="0">Empezar la tanda 1 ${IC.sig}</button></div></div>`;
+}
+
+function relojPaso(id, r1, r2, cancelar) {
+  return `<div class="reloj"><div class="anillo">${anillo(id)}<div class="cen" data-tm="${id}"></div></div>
+    <div class="rt"><div class="r1">${r1}</div><div class="r2">${r2}</div></div>
+    ${cancelar ? `<button class="ico" data-a="cancelar-timer" data-id="${id}" aria-label="Cancelar">${IC.x}</button>` : ''}</div>`;
+}
+
+function panelTanda(t, anim) {
+  const r = R[t.sabor], C = S.cocina, idx = C.tandas.indexOf(t);
+  const etq = `<span class="etq" style="--c:${r.c};--ci:${r.ci}">${r.n} · ${t.n} ${t.n === 1 ? 'budín' : 'budines'}</span>`;
+  if (t.estado === 'horno' || t.estado === 'enfriando' || t.estado === 'lista') return panelHorno(t, anim, etq);
+  const ps = pasos(t), p = ps[t.paso];
+  // Aviso: el horno tiene otra tanda; conviene arrancar cuando falten ~20 min
+  let aviso = '';
+  const enHorno = C.tandas.find(x => x.estado === 'horno');
+  if (enHorno && t.paso === 0) {
+    const tm = timer('h-' + enHorno.id);
+    if (tm) {
+      const cuando = tm.start + ARRANCAR_SIG * 60000;
+      if (cuando > Date.now()) aviso = `<div class="aviso">${IC.reloj}<span>La tanda ${C.tandas.indexOf(enHorno) + 1} está en el horno. Empezá esta en <b data-en="${cuando}"></b> para que la mezcla no espere.</span></div>`;
+    }
+  }
+  let extra = '';
+  if (p.timer) {
+    const id = `p-${t.id}-${t.paso}`;
+    extra = timer(id) ? relojPaso(id, p.timer.label, p.timer.rango, true)
+      : `<div class="reloj"><div class="anillo">${anillo('x')}<div class="cen">${reloj(p.timer.min * 60000)}</div></div><div class="rt"><div class="r1">${p.timer.label}</div><div class="r2">${p.timer.rango}</div></div><button class="pastilla oscura" data-a="timer-paso">${IC.play}Iniciar</button></div>`;
+  }
+  if (p.seq) {
+    const sec = ['⅓ secos', `½ ${p.seq}`, '⅓ secos', `½ ${p.seq}`, '⅓ secos'];
+    extra = `<div class="seq">${sec.map((s, i) => `${i ? '<span class="flecha">›</span>' : ''}<button class="${i < t.seq ? 'ya' : ''}" data-a="seq" data-i="${i}">${i < t.seq ? IC.check : ''}${s}</button>`).join('')}</div>`;
+  }
+  // Otros relojes de esta tanda que siguen corriendo (ej. leche cortando)
+  const otros = timers().filter(x => x.tanda === t.id && x.kind === 'paso' && x.id !== `p-${t.id}-${t.paso}`)
+    .map(x => relojPaso(x.id, x.label, 'sigue corriendo', true)).join('');
+  const ult = t.paso === ps.length - 1;
+  return `<div class="paso glass">
+    <div class="cab">${etq}<div class="puntos">${ps.map((_, i) => `<i class="${i < t.paso ? 'ya' : i === t.paso ? 'ac' : ''}"></i>`).join('')}</div></div>
+    <div class="cuerpo ${anim}">
+      ${aviso}
+      <div class="num-paso">Paso ${t.paso + 1} de ${ps.length}</div>
+      <h1>${p.t}</h1>
+      <div class="txt">${p.d}</div>
+      ${p.nota ? `<div class="nota">${IC.info}<span>${p.nota}</span></div>` : ''}
+      ${extra}${otros}
+    </div>
+    <div class="nav-paso">
+      <button class="boton sec atras" data-a="paso-ant" ${t.paso === 0 ? 'disabled' : ''} aria-label="Paso anterior">${IC.atras}</button>
+      ${ult ? `<button class="boton warm" data-a="horno">${IC.fuego}Ya está en el horno</button>`
+        : `<button class="boton prim" data-a="paso-sig">Siguiente ${IC.sig}</button>`}
+    </div></div>`;
+}
+
+function panelHorno(t, anim, etq) {
+  const r = R[t.sabor];
+  if (t.estado === 'horno') {
+    const tm = timer('h-' + t.id), trans = tm ? (Date.now() - tm.start) / 60000 : 0;
+    const hitos = [[0, 'Adentro · horno en 2, rejilla al medio'], [25, 'Si están muy dorados, aluminio flojo'], [30, 'Ya se puede abrir'], [33, 'Primera prueba de palillo'], [40, 'Tiempo máximo']];
+    const ac = hitos.reduce((a, h, i) => (trans >= h[0] ? i : a), 0);
+    return `<div class="paso glass"><div class="cab">${etq}</div>
+      <div class="cuerpo ${anim}">
+        <h1 style="margin-bottom:6px">En el horno</h1>
+        <div class="horno-v">
+          <div class="anillo">${anillo('h-' + t.id, 200, 14)}<div class="cen"><div><span data-tm="h-${t.id}"></span><small>de ${HORNO_MIN} min</small></div></div></div>
+          <div class="hitos">${hitos.map((h, i) => `<div class="hito ${i < ac ? 'ya' : i === ac ? 'ac' : ''}"><span class="min">${h[0] ? h[0] + "'" : '0\''}</span><span>${h[1]}</span></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="nav-paso"><button class="boton sec" data-a="horno-mas" style="flex:0 0 120px">+3 min</button><button class="boton warm" data-a="sacar">${IC.check}Los saqué</button></div></div>`;
+  }
+  if (t.estado === 'enfriando') {
+    const glase = r.citrico ? `<div class="nota">${IC.info}<span>Glaseado opcional, en frío: ${redondear(120 * t.n / 4)} g de azúcar impalpable + ${t.n === 4 ? '2 cdas' : frac(2 * t.n / 4) + ' cda'} de jugo de ${r.fruta[0]}, gota a gota. Con la masa más dulce, probalos primero sin.</span></div>` : '';
+    return `<div class="paso glass"><div class="cab">${etq}</div>
+      <div class="cuerpo ${anim}">
+        <h1 style="margin-bottom:6px">Enfriando</h1>
+        <div class="horno-v">
+          <div class="anillo">${anillo('e-' + t.id, 200, 14)}<div class="cen"><div><span data-tm="e-${t.id}"></span><small>1 a 2 h</small></div></div></div>
+          <div><div class="txt" style="font-size:19px">Sobre rejilla, hasta que estén <b>fríos del todo</b>. Nunca embolsar tibios: se forma agua y aparecen hongos. No a la heladera.</div>${glase}</div>
+        </div>
+      </div>
+      <div class="nav-paso"><button class="boton prim" data-a="embolsar">${IC.bolsa}Ya los embolsé</button></div></div>`;
+  }
+  const sig = S.cocina.tandas.findIndex(x => x.estado === 'pendiente' || x.estado === 'preparando');
+  return `<div class="paso glass"><div class="cab">${etq}</div>
+    <div class="cuerpo ${anim}" style="justify-content:center;align-items:center;text-align:center">
+      <div style="width:110px;height:110px;border-radius:36px;background:var(--ok);color:#fff;display:grid;place-items:center;margin-bottom:16px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)">${IC.check.replace('<svg', '<svg width="56" height="56"')}</div>
+      <h1>${sig < 0 && S.cocina.tandas.every(x => x.estado === 'lista') ? 'Todo listo' : 'Tanda lista'}</h1><div class="txt">${t.n} ${t.n === 1 ? 'budín embolsado' : 'budines embolsados'}.${sig < 0 && S.cocina.tandas.every(x => x.estado === 'lista') ? ` Terminaste las ${S.cocina.tandas.length} tandas.` : ''}</div>
+    </div>
+    ${sig >= 0 ? `<div class="nav-paso"><button class="boton prim" data-a="ir" data-i="${sig}">Ir a la tanda ${sig + 1} ${IC.sig}</button></div>` : ''}</div>`;
+}
+
+function panelIngs(t) {
+  const r = R[t.sabor], ps = pasos(t), p = ps[Math.min(t.paso, ps.length - 1)];
+  const foco = new Set(t.estado === 'pendiente' || t.estado === 'preparando' ? (p.ings || []) : []);
+  const filas = r.ings.map(([k]) => {
+    const o = ing(t, k);
+    return `<button class="ing ${foco.has(k) ? 'foco' : ''} ${t.checks[k] ? 'ok' : ''}" data-a="chk" data-k="${k}">
+      <span class="ck">${IC.check}</span>
+      <span class="in"><span class="n">${o.nombre}</span>${o.eq ? `<div class="e">${o.eq}</div>` : ''}</span>
+      <span class="q">${o.v}<small>${o.u === 'u' ? '' : o.unidad}</small></span></button>`;
+  }).join('');
+  return `<div class="ings glass"><div class="ih"><b>Ingredientes</b><span>${r.n} · ${t.n} ${t.n === 1 ? 'budín' : 'budines'}</span></div>
+    <div class="ilista">${filas}</div></div>`;
+}
+function panelTotales() {
+  const L = totalesDe(S.cocina.tandas.filter(t => t.estado !== 'lista'));
+  return `<div class="ings glass"><div class="ih"><b>Para todo el día</b><span>lo que falta hornear</span></div>
+    <div class="ilista">${L.map(([a, b]) => `<div class="ing"><span class="in"><span class="n">${a}</span></span><span class="q">${b}</span></div>`).join('')}</div></div>`;
+}
+
+/* ================= Eventos ================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  if (el.dataset.a === 'dlg-no' && e.target.closest('[data-stop]') && !e.target.closest('button')) return;
+  const a = el.dataset.a, t = tandaAct();
+  switch (a) {
+    case 'mas': case 'menos': {
+      const s = el.dataset.s; S.plan[s] = Math.max(0, Math.min(99, (S.plan[s] || 0) + (a === 'mas' ? 1 : -1)));
+      UI.bump = s; guardar(); render(); break;
+    }
+    case 'probar': sonar(true); toast('Así suena la alarma', 'Subí el volumen si no se escucha bien', 3500); break;
+    case 'empezar': {
+      const previas = S.cocina ? S.cocina.tandas : [];
+      const tandas = armarTandas(S.plan, previas);
+      if (!S.cocina) S.cocina = { tandas, cur: -1, timers: [], antes: {} };
+      else { const act = tandaAct(); S.cocina.tandas = tandas; S.cocina.cur = act ? Math.max(-1, tandas.findIndex(x => x.id === act.id)) : -1; }
+      S.vista = 'cocina'; UI.animDir = 'der'; audio(); guardar(); render(); pedirPantalla(); break;
+    }
+    case 'terminar': dialogo('¿Empezar de cero?', 'Se borran las tandas y los relojes de hoy. Las cantidades del plan quedan.', 'Sí, borrar', () => { S.cocina = null; UI.alarmas = []; alarmaSonando(false); guardar(); render(); }); break;
+    case 'a-cocina': S.vista = 'cocina'; guardar(); render(); pedirPantalla(); break;
+    case 'a-plan': {
+      // El plan arranca con lo que ya hay armado en la cocina
+      const c = { limon: 0, naranja: 0, chips: 0, chocolate: 0 }; S.cocina.tandas.forEach(x => (c[x.sabor] += x.n));
+      S.plan = c; S.vista = 'plan'; guardar(); render(); break;
+    }
+    case 'ir': irA(+el.dataset.i); break;
+    case 'antes': { const a2 = S.cocina.antes || (S.cocina.antes = {}); a2[el.dataset.k] = !a2[el.dataset.k]; guardar(); render(); break; }
+    case 'precalentar': crearTimer({ id: 'pre', kind: 'precalentar', min: 20, label: 'Precalentar', finTitulo: 'Horno caliente', finMsg: 'Ya podés hornear.' }); render(); break;
+    case 'cancelar-timer': borrarTimer(el.dataset.id); render(); break;
+    case 'chk': if (t) { t.checks[el.dataset.k] = !t.checks[el.dataset.k]; guardar(); render(); } break;
+    case 'paso-sig': if (t) { t.paso++; if (t.estado === 'pendiente') t.estado = 'preparando'; UI.animDir = 'der'; guardar(); render(); } break;
+    case 'paso-ant': if (t && t.paso > 0) { t.paso--; UI.animDir = 'izq'; guardar(); render(); } break;
+    case 'timer-paso': {
+      if (!t) break; const p = pasos(t)[t.paso];
+      if (t.estado === 'pendiente') t.estado = 'preparando';
+      crearTimer({ id: `p-${t.id}-${t.paso}`, kind: 'paso', tanda: t.id, min: p.timer.min, label: p.timer.label, suave: p.timer.suave, finTitulo: p.timer.fin, finMsg: p.timer.msg });
+      render(); break;
+    }
+    case 'seq': if (t) { const i = +el.dataset.i; t.seq = t.seq === i + 1 ? i : i + 1; guardar(); render(); } break;
+    case 'horno': if (t) meterAlHorno(t); break;
+    case 'horno-mas': if (t) sumarHorno(t, 3); break;
+    case 'sacar': if (t) sacar(t); break;
+    case 'embolsar': if (t) embolsar(t); break;
+    case 'al-ok': cerrarAlarma(); render(); break;
+    case 'al-sacar': { const al = cerrarAlarma(); const td = S.cocina.tandas.find(x => 'h-' + x.id === (al && al.tid)); if (td) { sacar(td); irA(S.cocina.tandas.indexOf(td)); } else render(); break; }
+    case 'al-mas': { const al = cerrarAlarma(); const td = S.cocina.tandas.find(x => 'h-' + x.id === (al && al.tid)); if (td) sumarHorno(td, +el.dataset.m); else render(); break; }
+    case 'dlg-si': { const f = dlg.fn; dlg = null; f(); pintarCapa(); break; }
+    case 'dlg-no': dlg = null; pintarCapa(); break;
+  }
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { tick(); pedirPantalla(); } });
+setInterval(tick, 500);
+render();
+if (S.vista === 'cocina') pedirPantalla();
+</script>
+</body>
+</html>
