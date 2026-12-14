@@ -62,14 +62,15 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
 
 ## 4. Piezas actuales y secuencia sugerida
 
-1. **Budines disponibles (tanda con los 4 sabores):** [`disponibles.html`](disponibles.html) → [`disponibles.png`](disponibles.png) (foto [`../fotos/tanda-disponibles-hero.jpg`](../fotos/tanda-disponibles-hero.jpg))
-2. **Presentación 4 sabores:** [`budines-caseros.html`](budines-caseros.html) → [`budines-caseros.png`](budines-caseros.png) (foto [`../fotos/cuatro-budines-hero.jpg`](../fotos/cuatro-budines-hero.jpg))
-3. **Precios (por encargo):** [`precios.html`](precios.html) → [`precios.png`](precios.png) (foto [`../fotos/dos-budines-precios.jpg`](../fotos/dos-budines-precios.jpg))
-4. **Foto macro limpia (sin texto):** [`../fotos/macro-budines.png`](../fotos/macro-budines.png)
-5. **Limón (`riquísimooos.`):** [`riquisimoosss.html`](riquisimoosss.html) → [`riquisimoosss.png`](riquisimoosss.png) (foto [`../fotos/macro-limon-hero.jpg`](../fotos/macro-limon-hero.jpg))
-6. **Naranja (`no dura nada.`):** [`naranja.html`](naranja.html) → [`naranja.png`](naranja.png) (foto [`../fotos/macro-naranja-hero.jpg`](../fotos/macro-naranja-hero.jpg))
-7. **Chips (`lleno de chips.`):** [`chips.html`](chips.html) → [`chips.png`](chips.png) (foto [`../fotos/macro-chips-hero.jpg`](../fotos/macro-chips-hero.jpg))
-8. **Chocolate (`ahora con chips.`):** [`chocolate-chips.html`](chocolate-chips.html) → [`chocolate-chips.png`](chocolate-chips.png) (foto [`../fotos/macro-chocolate-hero.jpg`](../fotos/macro-chocolate-hero.jpg), basada en la foto real [`../fotos/chocolate-chips-real-01.jpg`](../fotos/chocolate-chips-real-01.jpg))
+1. **Tomamos pedidos / por encargo (tanda con los 4 sabores):** [`encargos.html`](encargos.html) → [`encargos.png`](encargos.png) (foto [`../fotos/tanda-disponibles-hero.jpg`](../fotos/tanda-disponibles-hero.jpg))
+2. **Budines disponibles (tanda con los 4 sabores):** [`disponibles.html`](disponibles.html) → [`disponibles.png`](disponibles.png) (foto [`../fotos/tanda-disponibles-hero.jpg`](../fotos/tanda-disponibles-hero.jpg))
+3. **Presentación 4 sabores:** [`budines-caseros.html`](budines-caseros.html) → [`budines-caseros.png`](budines-caseros.png) (foto [`../fotos/cuatro-budines-hero.jpg`](../fotos/cuatro-budines-hero.jpg))
+4. **Precios (por encargo):** [`precios.html`](precios.html) → [`precios.png`](precios.png) (foto [`../fotos/dos-budines-precios.jpg`](../fotos/dos-budines-precios.jpg))
+5. **Foto macro limpia (sin texto):** [`../fotos/macro-budines.png`](../fotos/macro-budines.png)
+6. **Limón (`riquísimooos.`):** [`riquisimoosss.html`](riquisimoosss.html) → [`riquisimoosss.png`](riquisimoosss.png) (foto [`../fotos/macro-limon-hero.jpg`](../fotos/macro-limon-hero.jpg))
+7. **Naranja (`no dura nada.`):** [`naranja.html`](naranja.html) → [`naranja.png`](naranja.png) (foto [`../fotos/macro-naranja-hero.jpg`](../fotos/macro-naranja-hero.jpg))
+8. **Chips (`lleno de chips.`):** [`chips.html`](chips.html) → [`chips.png`](chips.png) (foto [`../fotos/macro-chips-hero.jpg`](../fotos/macro-chips-hero.jpg))
+9. **Chocolate (`ahora con chips.`):** [`chocolate-chips.html`](chocolate-chips.html) → [`chocolate-chips.png`](chocolate-chips.png) (foto [`../fotos/macro-chocolate-hero.jpg`](../fotos/macro-chocolate-hero.jpg), basada en la foto real [`../fotos/chocolate-chips-real-01.jpg`](../fotos/chocolate-chips-real-01.jpg))
 
 ---
 
