@@ -62,7 +62,7 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
 
 ## 4. Piezas actuales y secuencia sugerida
 
-1. **Budines disponibles (tanda Naranja, Chips y Limón):** [`disponibles.html`](disponibles.html) → [`disponibles.png`](disponibles.png) (foto [`../fotos/tanda-disponibles-hero.jpg`](../fotos/tanda-disponibles-hero.jpg))
+1. **Budines disponibles (tanda con los 4 sabores):** [`disponibles.html`](disponibles.html) → [`disponibles.png`](disponibles.png) (foto [`../fotos/tanda-disponibles-hero.jpg`](../fotos/tanda-disponibles-hero.jpg))
 2. **Presentación 4 sabores:** [`budines-caseros.html`](budines-caseros.html) → [`budines-caseros.png`](budines-caseros.png) (foto [`../fotos/cuatro-budines-hero.jpg`](../fotos/cuatro-budines-hero.jpg))
 3. **Precios (por encargo):** [`precios.html`](precios.html) → [`precios.png`](precios.png) (foto [`../fotos/dos-budines-precios.jpg`](../fotos/dos-budines-precios.jpg))
 4. **Foto macro limpia (sin texto):** [`../fotos/macro-budines.png`](../fotos/macro-budines.png)
