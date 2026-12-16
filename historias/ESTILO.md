@@ -71,6 +71,7 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
 7. **Naranja (`no dura nada.`):** [`naranja.html`](naranja.html) → [`naranja.png`](naranja.png) (foto [`../fotos/macro-naranja-hero.jpg`](../fotos/macro-naranja-hero.jpg))
 8. **Chips (`lleno de chips.`):** [`chips.html`](chips.html) → [`chips.png`](chips.png) (foto [`../fotos/macro-chips-hero.jpg`](../fotos/macro-chips-hero.jpg))
 9. **Chocolate (`ahora con chips.`):** [`chocolate-chips.html`](chocolate-chips.html) → [`chocolate-chips.png`](chocolate-chips.png) (foto [`../fotos/macro-chocolate-hero.jpg`](../fotos/macro-chocolate-hero.jpg), basada en la foto real [`../fotos/chocolate-chips-real-01.jpg`](../fotos/chocolate-chips-real-01.jpg))
+10. **Pack de 20 historias (`historias/pack/`):** individuales cortados mostrando miga (`01`–`04`), macros y lino (`05`–`07`), dúos y combos de a 2 (`08`–`12`), individuales y grupales para encargos (`13`–`19`) y edición navideña sin cerezas (`20`).
 
 ---
 
