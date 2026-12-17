@@ -21,7 +21,7 @@ Referencia de tono, diseño visual, fotografía y flujo de armado para las histo
 - **Datos fijos de marca:**
   - Marca: `miguitas` (siempre en minúscula)
   - Peso: `500 g` · modalidad: `Por encargo`
-  - Sabores: `Naranja`, `Limón`, `Chips`, `Chocolate` (el de chocolate lleva masa de cacao mate y chips solo por arriba, según [recetario-budines-2-2.pdf](../recetario-budines-2-2.pdf))
+  - Sabores: `Naranja`, `Limón`, `Chips`, `Chocolate` (el de chocolate lleva masa de cacao mate y chips solo por arriba, según [recetario-budines-2-3.pdf](../recetario-budines-2-3.pdf))
   - WhatsApp: `2634 36-9364`
   - Precios de referencia (abril/dic 2026): `1 budín $6.000` · `2 budines $10.000`
 
