@@ -405,13 +405,14 @@ const R = {
   navidad: {
     n: 'Navideño', c: '#c8453b', ci: '#fff1ea', navidad: true, max: 4, enfriar: 120, secar: 60,
     ings: [
-      ['azucarRall', 'Azúcar con ralladura', 420, 'g'],
       ['huevoG', 'Huevos', 400, 'g'],
-      ['aceiteG', 'Aceite', 220, 'g'],
-      ['lecheG', 'Leche', 180, 'g'],
+      ['azucarRall', 'Azúcar con ralladura', 420, 'g'],
+      ['aceiteG', 'Aceite', 200, 'g'],
+      ['lecheG', 'Leche', 220, 'g'],
       ['vainillaG', 'Vainilla', 16, 'g'],
-      ['harina0', 'Harina 0000', 600, 'g'],
-      ['polvo', 'Polvo de hornear', 20, 'g'],
+      ['harina0', 'Harina 0000', 580, 'g'],
+      ['harina', 'Harina leudante', 100, 'g'],
+      ['polvo', 'Polvo de hornear', 16, 'g'],
       ['sal', 'Sal', 4, 'g'],
       ['canela', 'Canela', 1, 'cdta'],
       ['nuezMasa', 'Nueces en trozos', 120, 'g', 'cada mitad en 3 o 4'],
@@ -432,7 +433,7 @@ const SUMA = { huevoG: ['huevos', 1 / 50], aceiteG: ['aceite', 1 / .92], lecheG:
 // La tanda siguiente se empieza a los 15 min de horno: así está lista cuando sale la anterior (33–40 min).
 const HORNO_MIN = 40, ENFRIAR_MIN = 60, PREPARAR_MIN = 20, ARRANCAR_SIG = 15;
 const esNav = t => !!R[t.sabor].navidad;
-const hornoMin = t => !esNav(t) ? HORNO_MIN : t.n === 1 ? 45 : 50; // navideño: 1 budín 35–45, tanda 40–50
+const hornoMin = t => !esNav(t) ? HORNO_MIN : 50; // navideño: 35 a 50 min
 const nivel = t => esNav(t) ? '2,5' : '2';
 const porTanda = s => Math.min(S.tam, R[s].max || 99);
 
@@ -541,14 +542,14 @@ function pasos(t) {
 function pasosNavidad(t) {
   const a = k => cant(t, k), uno = t.n === 1;
   return [
-    { t: 'Pesá todo', d: 'Medí cada ingrediente de la lista y tildalo cuando lo tengas listo. Partí cada mitad de nuez en 3 o 4 trozos.', nota: 'Lo de “Glaseado y arriba” va solo en los pedidos.' },
+    { t: 'Pesá todo', d: 'Medí cada ingrediente de la lista y tildalo cuando lo tengas listo. Partí cada mitad de nuez en 3 o 4 trozos.', nota: 'Huevos a temperatura ambiente. Lo de “Glaseado y arriba” va solo en los pedidos.' },
     { t: 'Tostá las nueces', d: `Tostá <b>${a('nuezMasa')}</b> de nueces en sartén y dejalas enfriar.`, nota: 'Si son para un pedido, tostá también las nueces y almendras de arriba.', ings: ['nuezMasa'], timer: { min: 5, label: 'Tostando', rango: '5 min en sartén', fin: 'Nueces tostadas', msg: 'Sacalas de la sartén y dejalas enfriar.' } },
-    { t: 'Tamizá los secos', d: `Tamizá <b>${a('harina0')}</b> de harina, <b>${a('polvo')}</b> de polvo de hornear, <b>${a('sal')}</b> de sal y <b>${a('canela')}</b> de canela. Separá <b>${t.n} ${uno ? 'cucharadita' : 'cucharaditas'}</b> para las nueces y los chips.`, ings: ['harina0', 'polvo', 'sal', 'canela'] },
-    { t: 'Batí huevos y azúcar', d: `Batí <b>${a('huevoG')}</b> de huevo (${ing(t, 'huevoG').eq}) con <b>${a('azucarRall')}</b> de azúcar con ralladura. <b>2 minutos como mucho</b>, solo hasta que haga espuma.`, ings: ['huevoG', 'azucarRall'], timer: { min: 2, label: 'Batiendo', rango: '2 min como mucho', fin: 'Pará de batir', msg: 'Con que haga espuma alcanza.' } },
-    { t: 'Sumá los líquidos', d: `<b>${a('aceiteG')}</b> de aceite en hilo, <b>${a('lecheG')}</b> de leche y <b>${a('vainillaG')}</b> de vainilla. Mezclá apenas.`, ings: ['aceiteG', 'lecheG', 'vainillaG'] },
-    { t: 'Agregá la harina', d: 'En 2 veces, con espátula. Frená cuando no la veas más.', nota: `La masa tiene que caer pesada y en bloque de la espátula. Si corre como líquido, sumale ${10 * t.n} g de harina.`, ings: ['harina0'], sec: ['½ secos', '½ secos'] },
+    { t: 'Tamizá los secos', d: `Tamizá <b>${a('harina0')}</b> de harina 0000, <b>${a('harina')}</b> de harina leudante, <b>${a('polvo')}</b> de polvo de hornear, <b>${a('sal')}</b> de sal y <b>${a('canela')}</b> de canela. Separá <b>${t.n} ${uno ? 'cucharadita' : 'cucharaditas'}</b> para las nueces y los chips.`, ings: ['harina0', 'harina', 'polvo', 'sal', 'canela'] },
+    { t: 'Batí huevos y azúcar', d: `Batí <b>${a('huevoG')}</b> de huevo (${ing(t, 'huevoG').eq}) con <b>${a('azucarRall')}</b> de azúcar con ralladura. A velocidad media, 2 a 3 min, hasta que esté <b>cremoso y clarito</b>.`, nota: 'Si la cinta queda marcada arriba, te pasaste.', ings: ['huevoG', 'azucarRall'], timer: { min: 3, label: 'Batiendo', rango: '2 a 3 min · velocidad media', fin: 'Pará de batir', msg: 'Tiene que estar cremoso y clarito.' } },
+    { t: 'Sumá los líquidos', d: `A velocidad baja: <b>${a('aceiteG')}</b> de aceite en hilo, <b>${a('lecheG')}</b> de leche y <b>${a('vainillaG')}</b> de vainilla.`, ings: ['aceiteG', 'lecheG', 'vainillaG'] },
+    { t: 'Agregá la harina', d: 'En 2 veces, con espátula. Frená apenas no la veas.', ings: ['harina0', 'harina'], sec: ['½ secos', '½ secos'] },
     { t: 'Nueces y chips', d: `Pasá las nueces y <b>${a('chipsMasa')}</b> de chips por la harina que separaste. Sumalos con pocas vueltas.`, ings: ['nuezMasa', 'chipsMasa'] },
-    { t: uno ? 'Llená el molde' : `Llená los ${t.n} moldes`, d: `Son unos <b>520 g</b> de masa por budín. Dejá <b>2 cm libres</b>, aunque te sobre un poco. Hacé un hilo de aceite en el centro.`, ings: [] },
+    { t: uno ? 'Llená el molde' : `Llená los ${t.n} moldes`, d: `Son unos <b>550 g</b> de masa por budín. Dejá <b>2 cm libres</b>, aunque sobre masa. Hacé un hilo de aceite en el centro.`, nota: 'Anotá cuánta masa entró.', ings: [] },
     { t: 'Al horno', d: `${uno ? 'Metelo' : 'Metelos'} enseguida en la rejilla del nivel 2 y bajá el horno a <b>2,5</b>. No abras hasta el minuto 30.`, nota: 'Horno precalentado en 3, con la bandeja vacía en el nivel 1. Si venía más bajo por otra tanda, subilo a 3 antes.', ings: [], horno: true },
   ];
 }
@@ -752,6 +753,8 @@ function meterAlHorno(t) {
   else hacer();
 }
 function sacar(t) {
+  const th = timer('h-' + t.id);
+  if (th) t.minHorno = Math.round((Date.now() - th.start) / 60000);
   borrarTimer('h-' + t.id);
   t.estado = 'enfriando';
   crearTimer({ id: 'e-' + t.id, kind: 'enfriar', tanda: t.id, min: R[t.sabor].enfriar || ENFRIAR_MIN, label: 'Enfriando', suave: true, finTitulo: 'Ya deberían estar fríos', finMsg: esNav(t) ? 'Ya los podés glasear.' : 'Tocá la base: si está fría, embolsá. Pueden ir hasta 2 h.' });
@@ -1012,7 +1015,7 @@ function panelHorno(t, anim, etq) {
   const r = R[t.sabor];
   if (t.estado === 'horno') {
     const tm = timer('h-' + t.id), trans = tm ? (Date.now() - tm.start) / 60000 : 0;
-    const hitos = esNav(t) ? [[0, 'Adentro · horno en 2,5, rejilla en el nivel 2'], [30, 'Ya se puede abrir. Brochette cada 5 min'], [t.n === 1 ? 35 : 40, 'Suele estar desde acá'], [hornoMin(t), 'Tiempo máximo']] : [[0, 'Adentro · horno en 2, rejilla al medio'], [25, 'Si están muy dorados, aluminio flojo'], [30, 'Ya se puede abrir'], [33, 'Primera prueba de palillo'], [40, 'Tiempo máximo']];
+    const hitos = esNav(t) ? [[0, 'Adentro · horno en 2,5, rejilla en el nivel 2'], [30, 'Ya se puede abrir. Brochette cada 5 min'], [35, 'Suele estar desde acá'], [hornoMin(t), 'Tiempo máximo']] : [[0, 'Adentro · horno en 2, rejilla al medio'], [25, 'Si están muy dorados, aluminio flojo'], [30, 'Ya se puede abrir'], [33, 'Primera prueba de palillo'], [40, 'Tiempo máximo']];
     const ac = hitos.reduce((a, h, i) => (trans >= h[0] ? i : a), 0);
     return `<div class="paso glass"><div class="cab">${etq}</div>
       <div class="cuerpo ${anim}">
@@ -1033,6 +1036,7 @@ function panelHorno(t, anim, etq) {
           <div class="anillo">${anillo(id, 200, 14)}<div class="cen"><div><span data-tm="${id}"></span><small>${enf ? '2 h' : '1 h'}</small></div></div></div>
           <div class="txt" style="font-size:19px">${enf ? 'Sobre rejilla, <b>en su papel</b>. Esperá las 2 h antes de cortarlos. El glaseado va solo en los pedidos.' : 'Dejá secar el glaseado <b>1 hora</b> antes de embolsar.'}</div>
         </div>
+        ${enf ? `<div class="nota">${IC.info}<span>${t.minHorno ? `Estuvo ${t.minHorno} min en el horno. ` : ''}Anotá cuánta masa entró y si subió. Sacá una foto entero y otra del corte.</span></div>` : ''}
       </div>
       <div class="nav-paso">${enf ? `<button class="boton sec" data-a="sin-glasear">Sin glaseado</button><button class="boton prim" data-a="glasear">Glasear ${IC.sig}</button>` : `<button class="boton prim" data-a="embolsar">${IC.bolsa}Ya los embolsé</button>`}</div></div>`;
   }
@@ -1063,7 +1067,7 @@ function panelHorno(t, anim, etq) {
   return `<div class="paso glass"><div class="cab">${etq}</div>
     <div class="cuerpo ${anim}" style="justify-content:center;align-items:center;text-align:center">
       <div style="width:110px;height:110px;border-radius:36px;background:var(--ok);color:#fff;display:grid;place-items:center;margin-bottom:16px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)">${IC.check.replace('<svg', '<svg width="56" height="56"')}</div>
-      <h1>${sig < 0 && S.cocina.tandas.every(x => x.estado === 'lista') ? 'Todo listo' : 'Tanda lista'}</h1><div class="txt">${t.n} ${t.liso ? (t.n === 1 ? 'budín listo' : 'budines listos') : t.n === 1 ? 'budín embolsado' : 'budines embolsados'}.${sig < 0 && S.cocina.tandas.every(x => x.estado === 'lista') ? ` Terminaste las ${S.cocina.tandas.length} tandas.` : ''}</div>
+      <h1>${sig < 0 && S.cocina.tandas.every(x => x.estado === 'lista') ? 'Todo listo' : 'Tanda lista'}</h1><div class="txt">${t.n} ${t.liso ? (t.n === 1 ? 'budín listo' : 'budines listos') : t.n === 1 ? 'budín embolsado' : 'budines embolsados'}.${esNav(t) && t.minHorno ? ` Horno: ${t.minHorno} min.` : ''}${sig < 0 && S.cocina.tandas.every(x => x.estado === 'lista') ? ` Terminaste las ${S.cocina.tandas.length} tandas.` : ''}</div>
     </div>
     ${sig >= 0 ? `<div class="nav-paso"><button class="boton prim" data-a="ir" data-i="${sig}">Ir a la tanda ${sig + 1} ${IC.sig}</button></div>` : ''}</div>`;
 }
